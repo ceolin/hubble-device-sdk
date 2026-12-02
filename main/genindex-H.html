@@ -12,7 +12,7 @@
       <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
       <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
       <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=d42fa807" />
+      <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=1ff6e888" />
 
   
     <link rel="shortcut icon" href="_static/hubble.png"/>
@@ -144,6 +144,7 @@
 <li class="toctree-l3"><a class="reference internal" href="satellite/reliability.html">Reliability and Power Consumption</a></li>
 <li class="toctree-l3"><a class="reference internal" href="satellite/clock-drift.html">Clock Drift Compensation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="satellite/board-support.html">Supporting New Boards</a></li>
+<li class="toctree-l3"><a class="reference internal" href="satellite/companion-tool.html">Dual-Stack Companion Tool</a></li>
 </ul>
 </li>
 </ul>
@@ -168,11 +169,19 @@
 <li class="toctree-l3"><a class="reference internal" href="quickstart/ti/index.html#building-the-application">Building the Application</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart/silabs/index.html">SiLabs Simplicity SDK</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="quickstart/silabs/index.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="quickstart/silabs/index.html#installing-the-extension">Installing the Extension</a></li>
+<li class="toctree-l3"><a class="reference internal" href="quickstart/silabs/index.html#adding-hubble-network-to-a-project">Adding Hubble Network to a Project</a></li>
+<li class="toctree-l3"><a class="reference internal" href="quickstart/silabs/index.html#configuration">Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="quickstart/silabs/index.html#building-and-running-your-first-application">Building and Running Your First Application</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="quickstart/esp-idf/index.html">ESP-IDF</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="quickstart/esp-idf/index.html#prerequisites">Prerequisites</a></li>
 <li class="toctree-l3"><a class="reference internal" href="quickstart/esp-idf/index.html#adding-hubble-network-to-an-esp-idf-project">Adding Hubble Network to an ESP-IDF Project</a></li>
 <li class="toctree-l3"><a class="reference internal" href="quickstart/esp-idf/index.html#enabling-hubble-modules">Enabling Hubble Modules</a></li>
-<li class="toctree-l3"><a class="reference internal" href="quickstart/esp-idf/index.html#satellite-network-on-esp32-c6-required-phy-blob">Satellite Network on ESP32-C6: Required PHY Blob</a></li>
+<li class="toctree-l3"><a class="reference internal" href="quickstart/esp-idf/index.html#satellite-network-required-phy-blob">Satellite Network: Required PHY Blob</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="quickstart/bare-metal/index.html">Bare Metal</a><ul>
@@ -198,6 +207,7 @@
 <li class="toctree-l3"><a class="reference internal" href="integration_guides/ncs/index.html#board-bring-up">Board Bring-Up</a></li>
 <li class="toctree-l3"><a class="reference internal" href="integration_guides/ncs/index.html#project-configuration">Project Configuration</a></li>
 <li class="toctree-l3"><a class="reference internal" href="integration_guides/ncs/index.html#preparing-for-satellite-transmission">Preparing for Satellite Transmission</a></li>
+<li class="toctree-l3"><a class="reference internal" href="integration_guides/ncs/index.html#handling-the-hubble-device-key">Handling the Hubble Device Key</a></li>
 <li class="toctree-l3"><a class="reference internal" href="integration_guides/ncs/index.html#initializing-the-hubble-device-sdk">Initializing the Hubble Device SDK</a></li>
 <li class="toctree-l3"><a class="reference internal" href="integration_guides/ncs/index.html#the-pass-prediction-loop">The Pass Prediction Loop</a></li>
 <li class="toctree-l3"><a class="reference internal" href="integration_guides/ncs/index.html#building-and-flashing">Building and Flashing</a></li>
@@ -213,12 +223,29 @@
 <li class="toctree-l3"><a class="reference internal" href="integration_guides/ti/index.html#sdk-setup">SDK Setup</a></li>
 <li class="toctree-l3"><a class="reference internal" href="integration_guides/ti/index.html#project-configuration">Project Configuration</a></li>
 <li class="toctree-l3"><a class="reference internal" href="integration_guides/ti/index.html#preparing-for-satellite-transmission">Preparing for Satellite Transmission</a></li>
+<li class="toctree-l3"><a class="reference internal" href="integration_guides/ti/index.html#handling-the-hubble-device-key">Handling the Hubble Device Key</a></li>
 <li class="toctree-l3"><a class="reference internal" href="integration_guides/ti/index.html#initializing-the-hubble-device-sdk">Initializing the Hubble Device SDK</a></li>
 <li class="toctree-l3"><a class="reference internal" href="integration_guides/ti/index.html#the-pass-prediction-loop">The Pass Prediction Loop</a></li>
 <li class="toctree-l3"><a class="reference internal" href="integration_guides/ti/index.html#building-and-flashing">Building and Flashing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="integration_guides/ti/index.html#verifying-the-application">Verifying the Application</a></li>
 <li class="toctree-l3"><a class="reference internal" href="integration_guides/ti/index.html#troubleshooting">Troubleshooting</a></li>
 <li class="toctree-l3"><a class="reference internal" href="integration_guides/ti/index.html#next-steps">Next Steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="integration_guides/silabs/index.html">SiLabs (FreeRTOS) Integration Guide</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="integration_guides/silabs/index.html#supported-devices-and-sdk-version">Supported Devices and SDK Version</a></li>
+<li class="toctree-l3"><a class="reference internal" href="integration_guides/silabs/index.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="integration_guides/silabs/index.html#create-your-hubble-account">Create your Hubble Account</a></li>
+<li class="toctree-l3"><a class="reference internal" href="integration_guides/silabs/index.html#sdk-setup">SDK Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="integration_guides/silabs/index.html#project-configuration">Project Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="integration_guides/silabs/index.html#preparing-for-satellite-transmission">Preparing for Satellite Transmission</a></li>
+<li class="toctree-l3"><a class="reference internal" href="integration_guides/silabs/index.html#handling-the-hubble-device-key">Handling the Hubble Device Key</a></li>
+<li class="toctree-l3"><a class="reference internal" href="integration_guides/silabs/index.html#initializing-the-hubble-device-sdk">Initializing the Hubble Device SDK</a></li>
+<li class="toctree-l3"><a class="reference internal" href="integration_guides/silabs/index.html#the-pass-prediction-loop">The Pass Prediction Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="integration_guides/silabs/index.html#building-and-flashing">Building and Flashing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="integration_guides/silabs/index.html#verifying-the-application">Verifying the Application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="integration_guides/silabs/index.html#troubleshooting">Troubleshooting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="integration_guides/silabs/index.html#next-steps">Next Steps</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="integration_guides/esp-idf/index.html">ESP-IDF Integration Guide</a><ul>
@@ -228,6 +255,7 @@
 <li class="toctree-l3"><a class="reference internal" href="integration_guides/esp-idf/index.html#sdk-setup">SDK Setup</a></li>
 <li class="toctree-l3"><a class="reference internal" href="integration_guides/esp-idf/index.html#project-configuration">Project Configuration</a></li>
 <li class="toctree-l3"><a class="reference internal" href="integration_guides/esp-idf/index.html#preparing-for-satellite-transmission">Preparing for Satellite Transmission</a></li>
+<li class="toctree-l3"><a class="reference internal" href="integration_guides/esp-idf/index.html#handling-the-hubble-device-key">Handling the Hubble Device Key</a></li>
 <li class="toctree-l3"><a class="reference internal" href="integration_guides/esp-idf/index.html#initializing-the-hubble-device-sdk">Initializing the Hubble Device SDK</a></li>
 <li class="toctree-l3"><a class="reference internal" href="integration_guides/esp-idf/index.html#the-pass-prediction-loop">The Pass Prediction Loop</a></li>
 <li class="toctree-l3"><a class="reference internal" href="integration_guides/esp-idf/index.html#building-and-flashing">Building and Flashing</a></li>
@@ -288,6 +316,7 @@
 <li class="toctree-l2"><a class="reference internal" href="releases/index.html#release-model">Release Model</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="releases/index.html#version-components">Version Components</a></li>
 <li class="toctree-l3"><a class="reference internal" href="releases/index.html#versioning-rules">Versioning Rules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="releases/index.html#development-versions">Development Versions</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="releases/index.html#release-types">Release Types</a><ul>
@@ -307,6 +336,9 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="releases/index.html#migration-and-upgrade-guidance">Migration and Upgrade Guidance</a></li>
 <li class="toctree-l2"><a class="reference internal" href="releases/index.html#release-notes">Release Notes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="releases/compatibility.html">Compatibility</a></li>
+<li class="toctree-l3"><a class="reference internal" href="releases/3.2.html">Release 3.2.0</a></li>
+<li class="toctree-l3"><a class="reference internal" href="releases/3.1.html">Release 3.1.0</a></li>
 <li class="toctree-l3"><a class="reference internal" href="releases/3.0.html">Release 3.0.0</a></li>
 <li class="toctree-l3"><a class="reference internal" href="releases/2.0.html">Release 2.0.0</a></li>
 <li class="toctree-l3"><a class="reference internal" href="releases/1.0.html">Release 1.0.0</a></li>
@@ -325,6 +357,7 @@
 <li class="toctree-l3"><a class="reference internal" href="api/satellite.html#port-apis">Port APIs</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="api/challenge.html">Challenge-Response API</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="configuration/index.html">Configuration Options</a></li>
@@ -386,6 +419,18 @@
 </li>
       <li><a href="api/ble.html#c.HUBBLE_BLE_UUID">HUBBLE_BLE_UUID (C macro)</a>
 </li>
+      <li><a href="api/challenge.html#_CPPv420hubble_challenge_getPK7uint8_t6size_tP7uint8_tP6size_t">hubble_challenge_get (C++ function)</a>
+</li>
+      <li><a href="api/challenge.html#c.HUBBLE_CHALLENGE_NONCE_SIZE">HUBBLE_CHALLENGE_NONCE_SIZE (C macro)</a>
+</li>
+      <li><a href="api/challenge.html#_CPPv431hubble_challenge_response_checkPK7uint8_t6size_tPK7uint8_t6size_t">hubble_challenge_response_check (C++ function)</a>
+</li>
+      <li><a href="api/challenge.html#c.HUBBLE_CHALLENGE_RESPONSE_SIZE">HUBBLE_CHALLENGE_RESPONSE_SIZE (C macro)</a>
+</li>
+      <li><a href="api/challenge.html#c.HUBBLE_CHALLENGE_SIZE">HUBBLE_CHALLENGE_SIZE (C macro)</a>
+</li>
+      <li><a href="api/challenge.html#c.HUBBLE_CHALLENGE_VERSION">HUBBLE_CHALLENGE_VERSION (C macro)</a>
+</li>
       <li><a href="api/core.html#_CPPv426hubble_config_vector_checkPKc">hubble_config_vector_check (C++ function)</a>
 </li>
       <li><a href="api/core.html#_CPPv424hubble_config_vector_getv">hubble_config_vector_get (C++ function)</a>
@@ -398,7 +443,11 @@
 </li>
       <li><a href="api/core.html#_CPPv418hubble_crypto_initv">hubble_crypto_init (C++ function)</a>
 </li>
+      <li><a href="api/core.html#_CPPv425hubble_crypto_key_id_cmacPKvPK7uint8_t6size_tA21HUBBLE_AES_BLOCK_SIZE_7uint8_t">hubble_crypto_key_id_cmac (C++ function)</a>
+</li>
       <li><a href="api/core.html#_CPPv421hubble_crypto_zeroizePv6size_t">hubble_crypto_zeroize (C++ function)</a>
+</li>
+      <li><a href="api/core.html#_CPPv413hubble_deinitv">hubble_deinit (C++ function)</a>
 </li>
       <li><a href="api/core.html#_CPPv411hubble_init8uint64_tPKv">hubble_init (C++ function)</a>
 </li>
@@ -446,14 +495,14 @@
 </li>
       <li><a href="api/satellite.html#_CPPv4N25hubble_sat_orbital_params4aop0E">hubble_sat_orbital_params::aop0 (C++ member)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/satellite.html#_CPPv4N25hubble_sat_orbital_params6aopdotE">hubble_sat_orbital_params::aopdot (C++ member)</a>
 </li>
       <li><a href="api/satellite.html#_CPPv4N25hubble_sat_orbital_params12eccentricityE">hubble_sat_orbital_params::eccentricity (C++ member)</a>
 </li>
       <li><a href="api/satellite.html#_CPPv4N25hubble_sat_orbital_params11inclinationE">hubble_sat_orbital_params::inclination (C++ member)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/satellite.html#_CPPv4N25hubble_sat_orbital_params2n0E">hubble_sat_orbital_params::n0 (C++ member)</a>
 </li>
       <li><a href="api/satellite.html#_CPPv4N25hubble_sat_orbital_params4ndotE">hubble_sat_orbital_params::ndot (C++ member)</a>
@@ -486,7 +535,11 @@
 </li>
       <li><a href="api/satellite.html#_CPPv421hubble_sat_packet_getP17hubble_sat_packetPKv6size_t">hubble_sat_packet_get (C++ function)</a>
 </li>
+      <li><a href="api/satellite.html#_CPPv427hubble_sat_packet_pass_sendPK17hubble_sat_packet28hubble_sat_transmission_modePK20hubble_sat_pass_info">hubble_sat_packet_pass_send (C++ function)</a>
+</li>
       <li><a href="api/satellite.html#_CPPv422hubble_sat_packet_sendPK17hubble_sat_packet28hubble_sat_transmission_mode">hubble_sat_packet_send (C++ function)</a>
+</li>
+      <li><a href="api/satellite.html#_CPPv425hubble_sat_packet_sent_cbPK17hubble_sat_packetPK24hubble_sat_packet_frames7uint8_t7uint8_t">hubble_sat_packet_sent_cb (C++ function)</a>
 </li>
       <li><a href="api/satellite.html#_CPPv420hubble_sat_pass_info">hubble_sat_pass_info (C++ struct)</a>
 </li>
@@ -501,6 +554,8 @@
       <li><a href="api/satellite.html#_CPPv4N20hubble_sat_pass_info5startE">hubble_sat_pass_info::start (C++ member)</a>
 </li>
       <li><a href="api/satellite.html#c.HUBBLE_SAT_PAYLOAD_MAX">HUBBLE_SAT_PAYLOAD_MAX (C macro)</a>
+</li>
+      <li><a href="api/satellite.html#_CPPv422hubble_sat_port_deinitv">hubble_sat_port_deinit (C++ function)</a>
 </li>
       <li><a href="api/satellite.html#_CPPv420hubble_sat_port_initv">hubble_sat_port_init (C++ function)</a>
 </li>

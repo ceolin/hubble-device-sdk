@@ -12,7 +12,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
       <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=d42fa807" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=1ff6e888" />
 
   
     <link rel="shortcut icon" href="../_static/hubble.png"/>
@@ -33,7 +33,7 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Release 3.0.0" href="3.0.html" />
+    <link rel="next" title="Compatibility" href="compatibility.html" />
     <link rel="prev" title="Vulnerabilities" href="../security/vulnerabilities.html" />
   <meta name="docs-base-path" content="/hubble-device-sdk/">
   <meta name="color-scheme" content="dark light">
@@ -146,6 +146,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../satellite/reliability.html">Reliability and Power Consumption</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../satellite/clock-drift.html">Clock Drift Compensation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../satellite/board-support.html">Supporting New Boards</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../satellite/companion-tool.html">Dual-Stack Companion Tool</a></li>
 </ul>
 </li>
 </ul>
@@ -170,11 +171,19 @@
 <li class="toctree-l3"><a class="reference internal" href="../quickstart/ti/index.html#building-the-application">Building the Application</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart/silabs/index.html">SiLabs Simplicity SDK</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../quickstart/silabs/index.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../quickstart/silabs/index.html#installing-the-extension">Installing the Extension</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../quickstart/silabs/index.html#adding-hubble-network-to-a-project">Adding Hubble Network to a Project</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../quickstart/silabs/index.html#configuration">Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../quickstart/silabs/index.html#building-and-running-your-first-application">Building and Running Your First Application</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../quickstart/esp-idf/index.html">ESP-IDF</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../quickstart/esp-idf/index.html#prerequisites">Prerequisites</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../quickstart/esp-idf/index.html#adding-hubble-network-to-an-esp-idf-project">Adding Hubble Network to an ESP-IDF Project</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../quickstart/esp-idf/index.html#enabling-hubble-modules">Enabling Hubble Modules</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../quickstart/esp-idf/index.html#satellite-network-on-esp32-c6-required-phy-blob">Satellite Network on ESP32-C6: Required PHY Blob</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../quickstart/esp-idf/index.html#satellite-network-required-phy-blob">Satellite Network: Required PHY Blob</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../quickstart/bare-metal/index.html">Bare Metal</a><ul>
@@ -200,6 +209,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/ncs/index.html#board-bring-up">Board Bring-Up</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/ncs/index.html#project-configuration">Project Configuration</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/ncs/index.html#preparing-for-satellite-transmission">Preparing for Satellite Transmission</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../integration_guides/ncs/index.html#handling-the-hubble-device-key">Handling the Hubble Device Key</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/ncs/index.html#initializing-the-hubble-device-sdk">Initializing the Hubble Device SDK</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/ncs/index.html#the-pass-prediction-loop">The Pass Prediction Loop</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/ncs/index.html#building-and-flashing">Building and Flashing</a></li>
@@ -215,12 +225,29 @@
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/ti/index.html#sdk-setup">SDK Setup</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/ti/index.html#project-configuration">Project Configuration</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/ti/index.html#preparing-for-satellite-transmission">Preparing for Satellite Transmission</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../integration_guides/ti/index.html#handling-the-hubble-device-key">Handling the Hubble Device Key</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/ti/index.html#initializing-the-hubble-device-sdk">Initializing the Hubble Device SDK</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/ti/index.html#the-pass-prediction-loop">The Pass Prediction Loop</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/ti/index.html#building-and-flashing">Building and Flashing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/ti/index.html#verifying-the-application">Verifying the Application</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/ti/index.html#troubleshooting">Troubleshooting</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/ti/index.html#next-steps">Next Steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../integration_guides/silabs/index.html">SiLabs (FreeRTOS) Integration Guide</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../integration_guides/silabs/index.html#supported-devices-and-sdk-version">Supported Devices and SDK Version</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../integration_guides/silabs/index.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../integration_guides/silabs/index.html#create-your-hubble-account">Create your Hubble Account</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../integration_guides/silabs/index.html#sdk-setup">SDK Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../integration_guides/silabs/index.html#project-configuration">Project Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../integration_guides/silabs/index.html#preparing-for-satellite-transmission">Preparing for Satellite Transmission</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../integration_guides/silabs/index.html#handling-the-hubble-device-key">Handling the Hubble Device Key</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../integration_guides/silabs/index.html#initializing-the-hubble-device-sdk">Initializing the Hubble Device SDK</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../integration_guides/silabs/index.html#the-pass-prediction-loop">The Pass Prediction Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../integration_guides/silabs/index.html#building-and-flashing">Building and Flashing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../integration_guides/silabs/index.html#verifying-the-application">Verifying the Application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../integration_guides/silabs/index.html#troubleshooting">Troubleshooting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../integration_guides/silabs/index.html#next-steps">Next Steps</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../integration_guides/esp-idf/index.html">ESP-IDF Integration Guide</a><ul>
@@ -230,6 +257,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/esp-idf/index.html#sdk-setup">SDK Setup</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/esp-idf/index.html#project-configuration">Project Configuration</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/esp-idf/index.html#preparing-for-satellite-transmission">Preparing for Satellite Transmission</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../integration_guides/esp-idf/index.html#handling-the-hubble-device-key">Handling the Hubble Device Key</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/esp-idf/index.html#initializing-the-hubble-device-sdk">Initializing the Hubble Device SDK</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/esp-idf/index.html#the-pass-prediction-loop">The Pass Prediction Loop</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/esp-idf/index.html#building-and-flashing">Building and Flashing</a></li>
@@ -290,6 +318,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#release-model">Release Model</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#version-components">Version Components</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#versioning-rules">Versioning Rules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#development-versions">Development Versions</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#release-types">Release Types</a><ul>
@@ -309,6 +338,9 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#migration-and-upgrade-guidance">Migration and Upgrade Guidance</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#release-notes">Release Notes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="compatibility.html">Compatibility</a></li>
+<li class="toctree-l3"><a class="reference internal" href="3.2.html">Release 3.2.0</a></li>
+<li class="toctree-l3"><a class="reference internal" href="3.1.html">Release 3.1.0</a></li>
 <li class="toctree-l3"><a class="reference internal" href="3.0.html">Release 3.0.0</a></li>
 <li class="toctree-l3"><a class="reference internal" href="2.0.html">Release 2.0.0</a></li>
 <li class="toctree-l3"><a class="reference internal" href="1.0.html">Release 1.0.0</a></li>
@@ -327,6 +359,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../api/satellite.html#port-apis">Port APIs</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../api/challenge.html">Challenge-Response API</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../configuration/index.html">Configuration Options</a></li>
@@ -527,6 +560,33 @@ existing functionality</p></li>
 backward compatibility for documented use cases</p></li>
 </ul>
 </section>
+<section id="development-versions">
+<h3>Development Versions<a class="headerlink" href="#development-versions" title="Link to this heading"></a></h3>
+<p>Between releases, the <code class="docutils literal notranslate"><span class="pre">main</span></code> branch carries a development version whose
+<em>PATCH</em> component is <code class="docutils literal notranslate"><span class="pre">99</span></code>. After <code class="docutils literal notranslate"><span class="pre">vX.Y.Z</span></code> is tagged, <code class="docutils literal notranslate"><span class="pre">main</span></code> reports
+<code class="docutils literal notranslate"><span class="pre">X.Y.99</span></code> until the next release sets the final number. A development version
+therefore compares greater than the release it follows and lower than the next
+one, so applications can detect it with <code class="docutils literal notranslate"><span class="pre">HUBBLE_SDK_VERSION_VAL()</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#if HUBBLE_SDK_VERSION &gt; HUBBLE_SDK_VERSION_VAL(X, Y, Z)</span>
+<span class="cm">/* Running X.Y.99 (main) or a later release. */</span>
+<span class="cp">#endif</span>
+</pre></div>
+</div>
+<p>A version with <em>PATCH</em> <code class="docutils literal notranslate"><span class="pre">99</span></code> is never tagged or published as a release.</p>
+<p>The version is kept in <code class="docutils literal notranslate"><span class="pre">include/hubble/version.h</span></code>
+(<code class="docutils literal notranslate"><span class="pre">HUBBLE_SDK_VERSION_MAJOR</span></code>, <code class="docutils literal notranslate"><span class="pre">HUBBLE_SDK_VERSION_MINOR</span></code>,
+<code class="docutils literal notranslate"><span class="pre">HUBBLE_SDK_VERSION_PATCH</span></code> and <code class="docutils literal notranslate"><span class="pre">HUBBLE_SDK_VERSION_STRING</span></code>) and is updated
+as part of the release process:</p>
+<ol class="arabic simple">
+<li><p>Before tagging release <code class="docutils literal notranslate"><span class="pre">vX.Y.Z</span></code>, set the version to <code class="docutils literal notranslate"><span class="pre">X.Y.Z</span></code> in a
+<code class="docutils literal notranslate"><span class="pre">release:</span> <span class="pre">Bump</span> <span class="pre">version</span> <span class="pre">to</span> <span class="pre">X.Y.Z</span></code> commit and tag that commit.</p></li>
+<li><p>Right after the tag, set the version on <code class="docutils literal notranslate"><span class="pre">main</span></code> to <code class="docutils literal notranslate"><span class="pre">X.Y.99</span></code> in a
+<code class="docutils literal notranslate"><span class="pre">release:</span> <span class="pre">Bump</span> <span class="pre">version</span> <span class="pre">to</span> <span class="pre">X.Y.99</span></code> commit, so that everything merged
+afterwards is identified as development code.</p></li>
+</ol>
+<p>Release candidates (<code class="docutils literal notranslate"><span class="pre">-rcN</span></code> tags) are taken from <code class="docutils literal notranslate"><span class="pre">main</span></code> before the final
+version bump and keep the development version.</p>
+</section>
 </section>
 <section id="release-types">
 <h2>Release Types<a class="headerlink" href="#release-types" title="Link to this heading"></a></h2>
@@ -629,6 +689,9 @@ version.</p>
 <p>Detailed release notes for each version:</p>
 <div class="toctree-wrapper compound">
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="compatibility.html">Compatibility</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3.2.html">Release 3.2.0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3.1.html">Release 3.1.0</a></li>
 <li class="toctree-l1"><a class="reference internal" href="3.0.html">Release 3.0.0</a></li>
 <li class="toctree-l1"><a class="reference internal" href="2.0.html">Release 2.0.0</a></li>
 <li class="toctree-l1"><a class="reference internal" href="1.0.html">Release 1.0.0</a></li>
@@ -643,7 +706,7 @@ version.</p>
 
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="../security/vulnerabilities.html" class="btn btn-neutral float-left" title="Vulnerabilities" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="3.0.html" class="btn btn-neutral float-right" title="Release 3.0.0" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="compatibility.html" class="btn btn-neutral float-right" title="Compatibility" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

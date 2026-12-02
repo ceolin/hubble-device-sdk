@@ -12,7 +12,7 @@
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
       <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=d42fa807" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=1ff6e888" />
 
   
     <link rel="shortcut icon" href="../_static/hubble.png"/>
@@ -33,7 +33,7 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Configuration Options" href="../configuration/index.html" />
+    <link rel="next" title="Challenge-Response API" href="challenge.html" />
     <link rel="prev" title="BLE Network API" href="ble.html" />
   <meta name="docs-base-path" content="/hubble-device-sdk/">
   <meta name="color-scheme" content="dark light">
@@ -146,6 +146,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../satellite/reliability.html">Reliability and Power Consumption</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../satellite/clock-drift.html">Clock Drift Compensation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../satellite/board-support.html">Supporting New Boards</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../satellite/companion-tool.html">Dual-Stack Companion Tool</a></li>
 </ul>
 </li>
 </ul>
@@ -170,11 +171,19 @@
 <li class="toctree-l3"><a class="reference internal" href="../quickstart/ti/index.html#building-the-application">Building the Application</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart/silabs/index.html">SiLabs Simplicity SDK</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../quickstart/silabs/index.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../quickstart/silabs/index.html#installing-the-extension">Installing the Extension</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../quickstart/silabs/index.html#adding-hubble-network-to-a-project">Adding Hubble Network to a Project</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../quickstart/silabs/index.html#configuration">Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../quickstart/silabs/index.html#building-and-running-your-first-application">Building and Running Your First Application</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../quickstart/esp-idf/index.html">ESP-IDF</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../quickstart/esp-idf/index.html#prerequisites">Prerequisites</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../quickstart/esp-idf/index.html#adding-hubble-network-to-an-esp-idf-project">Adding Hubble Network to an ESP-IDF Project</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../quickstart/esp-idf/index.html#enabling-hubble-modules">Enabling Hubble Modules</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../quickstart/esp-idf/index.html#satellite-network-on-esp32-c6-required-phy-blob">Satellite Network on ESP32-C6: Required PHY Blob</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../quickstart/esp-idf/index.html#satellite-network-required-phy-blob">Satellite Network: Required PHY Blob</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../quickstart/bare-metal/index.html">Bare Metal</a><ul>
@@ -200,6 +209,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/ncs/index.html#board-bring-up">Board Bring-Up</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/ncs/index.html#project-configuration">Project Configuration</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/ncs/index.html#preparing-for-satellite-transmission">Preparing for Satellite Transmission</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../integration_guides/ncs/index.html#handling-the-hubble-device-key">Handling the Hubble Device Key</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/ncs/index.html#initializing-the-hubble-device-sdk">Initializing the Hubble Device SDK</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/ncs/index.html#the-pass-prediction-loop">The Pass Prediction Loop</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/ncs/index.html#building-and-flashing">Building and Flashing</a></li>
@@ -215,12 +225,29 @@
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/ti/index.html#sdk-setup">SDK Setup</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/ti/index.html#project-configuration">Project Configuration</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/ti/index.html#preparing-for-satellite-transmission">Preparing for Satellite Transmission</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../integration_guides/ti/index.html#handling-the-hubble-device-key">Handling the Hubble Device Key</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/ti/index.html#initializing-the-hubble-device-sdk">Initializing the Hubble Device SDK</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/ti/index.html#the-pass-prediction-loop">The Pass Prediction Loop</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/ti/index.html#building-and-flashing">Building and Flashing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/ti/index.html#verifying-the-application">Verifying the Application</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/ti/index.html#troubleshooting">Troubleshooting</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/ti/index.html#next-steps">Next Steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../integration_guides/silabs/index.html">SiLabs (FreeRTOS) Integration Guide</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../integration_guides/silabs/index.html#supported-devices-and-sdk-version">Supported Devices and SDK Version</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../integration_guides/silabs/index.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../integration_guides/silabs/index.html#create-your-hubble-account">Create your Hubble Account</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../integration_guides/silabs/index.html#sdk-setup">SDK Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../integration_guides/silabs/index.html#project-configuration">Project Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../integration_guides/silabs/index.html#preparing-for-satellite-transmission">Preparing for Satellite Transmission</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../integration_guides/silabs/index.html#handling-the-hubble-device-key">Handling the Hubble Device Key</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../integration_guides/silabs/index.html#initializing-the-hubble-device-sdk">Initializing the Hubble Device SDK</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../integration_guides/silabs/index.html#the-pass-prediction-loop">The Pass Prediction Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../integration_guides/silabs/index.html#building-and-flashing">Building and Flashing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../integration_guides/silabs/index.html#verifying-the-application">Verifying the Application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../integration_guides/silabs/index.html#troubleshooting">Troubleshooting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../integration_guides/silabs/index.html#next-steps">Next Steps</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../integration_guides/esp-idf/index.html">ESP-IDF Integration Guide</a><ul>
@@ -230,6 +257,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/esp-idf/index.html#sdk-setup">SDK Setup</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/esp-idf/index.html#project-configuration">Project Configuration</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/esp-idf/index.html#preparing-for-satellite-transmission">Preparing for Satellite Transmission</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../integration_guides/esp-idf/index.html#handling-the-hubble-device-key">Handling the Hubble Device Key</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/esp-idf/index.html#initializing-the-hubble-device-sdk">Initializing the Hubble Device SDK</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/esp-idf/index.html#the-pass-prediction-loop">The Pass Prediction Loop</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../integration_guides/esp-idf/index.html#building-and-flashing">Building and Flashing</a></li>
@@ -290,6 +318,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../releases/index.html#release-model">Release Model</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../releases/index.html#version-components">Version Components</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../releases/index.html#versioning-rules">Versioning Rules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../releases/index.html#development-versions">Development Versions</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../releases/index.html#release-types">Release Types</a><ul>
@@ -309,6 +338,9 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../releases/index.html#migration-and-upgrade-guidance">Migration and Upgrade Guidance</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../releases/index.html#release-notes">Release Notes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../releases/compatibility.html">Compatibility</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../releases/3.2.html">Release 3.2.0</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../releases/3.1.html">Release 3.1.0</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../releases/3.0.html">Release 3.0.0</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../releases/2.0.html">Release 2.0.0</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../releases/1.0.html">Release 1.0.0</a></li>
@@ -327,6 +359,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#port-apis">Port APIs</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="challenge.html">Challenge-Response API</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../configuration/index.html">Configuration Options</a></li>
@@ -446,6 +479,64 @@ The drift is estimated from the device’s Time Drift Rate (TDR), configured thr
 </dd></dl>
 
 <dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv427hubble_sat_packet_pass_sendPK17hubble_sat_packet28hubble_sat_transmission_modePK20hubble_sat_pass_info">
+<span id="_CPPv327hubble_sat_packet_pass_sendPK17hubble_sat_packet28hubble_sat_transmission_modePK20hubble_sat_pass_info"></span><span id="_CPPv227hubble_sat_packet_pass_sendPK17hubble_sat_packet28hubble_sat_transmission_modePK20hubble_sat_pass_info"></span><span id="hubble_sat_packet_pass_send__hubble_sat_packetCP.hubble_sat_transmission_mode.hubble_sat_pass_infoCP"></span><span class="target" id="group__hubble__sat__api_1ga0fe4bedc7e82bd3207ca6e04cbe71d11"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">hubble_sat_packet_pass_send</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv417hubble_sat_packet" title="hubble_sat_packet"><span class="n"><span class="pre">hubble_sat_packet</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">packet</span></span>, <span class="k"><span class="pre">enum</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv428hubble_sat_transmission_mode" title="hubble_sat_transmission_mode"><span class="n"><span class="pre">hubble_sat_transmission_mode</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">mode</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv420hubble_sat_pass_info" title="hubble_sat_pass_info"><span class="n"><span class="pre">hubble_sat_pass_info</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">pass</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv427hubble_sat_packet_pass_sendPK17hubble_sat_packet28hubble_sat_transmission_modePK20hubble_sat_pass_info" title="Link to this definition"></a><br /></dt>
+<dd><p>Transmit a packet during a predicted satellite pass. </p>
+<p>This function sends a packet over the satellite communication channel, for the duration of time provided in the satellite pass info. The pass duration is used to derive the number of retransmissions, so the packet is transmitted as many times as possible while the satellite is overhead.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This function is blocking: it does not return until the transmission window defined by the pass has completed.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This function must be used for a pass over a region, i.e. when <code class="docutils literal notranslate"><span class="pre">pass</span></code> was obtained from <a class="reference internal" href="#group__hubble__sat__api_1gaf516cb7d90a2a3ce5e1d389de057c28c"><span class="std std-ref">hubble_sat_next_pass_region_get()</span></a>, since <a class="reference internal" href="#group__hubble__sat__api_1ga98a2939d4878f0ea81902e61d5a75f44"><span class="std std-ref">hubble_sat_packet_send()</span></a> has no way to fit its retries to a specific region pass window. It can also be used for a regular pass obtained from <a class="reference internal" href="#group__hubble__sat__api_1ga2db2929eecaa85e6e775dd9dbcde6687"><span class="std std-ref">hubble_sat_next_pass_get()</span></a>, in which case it is a drop-in alternative to <a class="reference internal" href="#group__hubble__sat__api_1ga98a2939d4878f0ea81902e61d5a75f44"><span class="std std-ref">hubble_sat_packet_send()</span></a> that adapts the number of retries to that pass’s duration instead of using the fixed baseline for <code class="docutils literal notranslate"><span class="pre">mode</span></code>.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><a class="reference internal" href="#group__hubble__sat__api_1gga51042606f905c1be07e4300922336f5ea042e15a495b3d4d7553afc74e72fde36"><span class="std std-ref">HUBBLE_SAT_RELIABILITY_NONE</span></a> is not valid for this function. A single-shot transmission does not provide coverage across a satellite pass window, so this function requires a mode that retries (<a class="reference internal" href="#group__hubble__sat__api_1gga51042606f905c1be07e4300922336f5eab3840b9050d4dce449fa0272649ce5c6"><span class="std std-ref">HUBBLE_SAT_RELIABILITY_NORMAL</span></a> or <a class="reference internal" href="#group__hubble__sat__api_1gga51042606f905c1be07e4300922336f5eac476483c23322d5ae11cf4be887e7392"><span class="std std-ref">HUBBLE_SAT_RELIABILITY_HIGH</span></a>). </p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>packet</strong> – A pointer to the <a class="reference internal" href="#structhubble__sat__packet"><span class="std std-ref">hubble_sat_packet</span></a> structure containing the data to be transmitted. </p></li>
+<li><p><strong>mode</strong> – Desired reliability for the transmission. </p></li>
+<li><p><strong>pass</strong> – A pointer to the <a class="reference internal" href="#structhubble__sat__pass__info"><span class="std std-ref">hubble_sat_pass_info</span></a> structure describing the satellite pass window.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return values<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>0</strong> – on successful transmission </p></li>
+<li><p><strong>-EINVAL</strong> – if <code class="docutils literal notranslate"><span class="pre">packet</span></code> or <code class="docutils literal notranslate"><span class="pre">pass</span></code> is NULL, or if <code class="docutils literal notranslate"><span class="pre">mode</span></code> is <a class="reference internal" href="#group__hubble__sat__api_1gga51042606f905c1be07e4300922336f5ea042e15a495b3d4d7553afc74e72fde36"><span class="std std-ref">HUBBLE_SAT_RELIABILITY_NONE</span></a>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv425hubble_sat_packet_sent_cbPK17hubble_sat_packetPK24hubble_sat_packet_frames7uint8_t7uint8_t">
+<span id="_CPPv325hubble_sat_packet_sent_cbPK17hubble_sat_packetPK24hubble_sat_packet_frames7uint8_t7uint8_t"></span><span id="_CPPv225hubble_sat_packet_sent_cbPK17hubble_sat_packetPK24hubble_sat_packet_frames7uint8_t7uint8_t"></span><span id="hubble_sat_packet_sent_cb__hubble_sat_packetCP.hubble_sat_packet_framesCP.uint8_t.uint8_t"></span><span class="target" id="group__hubble__sat__api_1gafc19aa877f273a570d23e9ebd9efe015"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">hubble_sat_packet_sent_cb</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv417hubble_sat_packet" title="hubble_sat_packet"><span class="n"><span class="pre">hubble_sat_packet</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">packet</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv424hubble_sat_packet_frames" title="hubble_sat_packet_frames"><span class="n"><span class="pre">hubble_sat_packet_frames</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">frames</span></span>, <span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">tx_index</span></span>, <span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">tx_count</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv425hubble_sat_packet_sent_cbPK17hubble_sat_packetPK24hubble_sat_packet_frames7uint8_t7uint8_t" title="Link to this definition"></a><br /></dt>
+<dd><p>Called after each successful satellite packet transmission. </p>
+<p>Invoked once for every transmission performed by <a class="reference internal" href="#group__hubble__sat__api_1ga98a2939d4878f0ea81902e61d5a75f44"><span class="std std-ref">hubble_sat_packet_send()</span></a> and <a class="reference internal" href="#group__hubble__sat__api_1ga0fe4bedc7e82bd3207ca6e04cbe71d11"><span class="std std-ref">hubble_sat_packet_pass_send()</span></a>, including retransmissions, after the radio reports that the transmission succeeded. A transmission that fails does not invoke it. DTM transmissions do not invoke it.</p>
+<p>Only called when CONFIG_HUBBLE_SAT_NETWORK_PACKET_SENT_CB is enabled. The SDK does not define it: an application that enables the option must define it, for example to log each transmission. There is a single definition per image, so only one consumer can observe transmissions.</p>
+<p>The send function can still return an error after the callback was invoked for some or all of its transmissions, for example when the radio fails to turn off afterwards.</p>
+<p><code class="docutils literal notranslate"><span class="pre">packet</span></code> and <code class="docutils literal notranslate"><span class="pre">frames</span></code> are valid only for the duration of the call: copy what is needed instead of keeping the pointers.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>It runs in the context that called the send function, with the satellite transmission lock held and the satellite radio still enabled. It must not call <a class="reference internal" href="#group__hubble__sat__api_1ga98a2939d4878f0ea81902e61d5a75f44"><span class="std std-ref">hubble_sat_packet_send()</span></a> or <a class="reference internal" href="#group__hubble__sat__api_1ga0fe4bedc7e82bd3207ca6e04cbe71d11"><span class="std std-ref">hubble_sat_packet_pass_send()</span></a>, and it must not block: other threads waiting to transmit wait for it, and its run time adds to the interval before the next retransmission, which can push the last transmissions of <a class="reference internal" href="#group__hubble__sat__api_1ga0fe4bedc7e82bd3207ca6e04cbe71d11"><span class="std std-ref">hubble_sat_packet_pass_send()</span></a> past the end of the pass.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>packet</strong> – The packet that was transmitted. </p></li>
+<li><p><strong>frames</strong> – The frames that were transmitted, including the channel of each frame. Channels and whitening differ between retransmissions of the same packet. </p></li>
+<li><p><strong>tx_index</strong> – Zero-based index of this transmission among the transmissions of <code class="docutils literal notranslate"><span class="pre">packet</span></code> in the current send call. </p></li>
+<li><p><strong>tx_count</strong> – Number of transmissions the current send call plans. <code class="docutils literal notranslate"><span class="pre">tx_index</span></code> equals <code class="docutils literal notranslate"><span class="pre">tx_count</span></code> - 1 on the last planned transmission; if a transmission fails, the remaining ones are not made and their callbacks never run. </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
 <dt class="sig sig-object cpp" id="_CPPv425hubble_sat_satellites_setPCK25hubble_sat_orbital_params6size_t">
 <span id="_CPPv325hubble_sat_satellites_setPCK25hubble_sat_orbital_params6size_t"></span><span id="_CPPv225hubble_sat_satellites_setPCK25hubble_sat_orbital_params6size_t"></span><span id="hubble_sat_satellites_set__hubble_sat_orbital_paramsCPC.s"></span><span class="target" id="group__hubble__sat__api_1ga7512e4ef1976b111f44f8252886a3338"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">hubble_sat_satellites_set</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv425hubble_sat_orbital_params" title="hubble_sat_orbital_params"><span class="n"><span class="pre">hubble_sat_orbital_params</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">satellites</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">count</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv425hubble_sat_satellites_setPCK25hubble_sat_orbital_params6size_t" title="Link to this definition"></a><br /></dt>
 <dd><p>Set orbital information for satellites. </p>
@@ -498,10 +589,6 @@ The drift is estimated from the device’s Time Drift Rate (TDR), configured thr
 <span id="_CPPv331hubble_sat_next_pass_region_get8uint64_tPK24hubble_sat_device_regionP20hubble_sat_pass_info"></span><span id="_CPPv231hubble_sat_next_pass_region_get8uint64_tPK24hubble_sat_device_regionP20hubble_sat_pass_info"></span><span id="hubble_sat_next_pass_region_get__uint64_t.hubble_sat_device_regionCP.hubble_sat_pass_infoP"></span><span class="target" id="group__hubble__sat__api_1gaf516cb7d90a2a3ce5e1d389de057c28c"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">hubble_sat_next_pass_region_get</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">t</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv424hubble_sat_device_region" title="hubble_sat_device_region"><span class="n"><span class="pre">hubble_sat_device_region</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">region</span></span>, <span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv420hubble_sat_pass_info" title="hubble_sat_pass_info"><span class="n"><span class="pre">hubble_sat_pass_info</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">pass</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv431hubble_sat_next_pass_region_get8uint64_tPK24hubble_sat_device_regionP20hubble_sat_pass_info" title="Link to this definition"></a><br /></dt>
 <dd><p>Get the next satellite pass over a geographic region. </p>
 <p>This function calculates the next pass of a satellite over a rectangular geographic region defined by latitude and longitude bounds, based on satellites orbital parameters.</p>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p><strong>Experimental API.</strong> This interface may change or be removed in any release.</p>
-</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -842,14 +929,14 @@ The drift is estimated from the device’s Time Drift Rate (TDR), configured thr
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N24hubble_sat_packet_frames5frameE">
-<span id="_CPPv3N24hubble_sat_packet_frames5frameE"></span><span id="_CPPv2N24hubble_sat_packet_frames5frameE"></span><span id="hubble_sat_packet_frames::frame__hubble_sat_packet_framesA"></span><span class="target" id="structhubble__sat__packet__frames_1ac5040ad946eafb266eb444243351ed85"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv424hubble_sat_packet_frames" title="hubble_sat_packet_frames"><span class="n"><span class="pre">hubble_sat_packet_frames</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">frame</span></span></span><span class="p"><span class="pre">[</span></span><span class="n"><span class="pre">HUBBLE_PACKET_FRAME_MAX_SIZE</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#_CPPv4N24hubble_sat_packet_frames5frameE" title="Link to this definition"></a><br /></dt>
+<span id="_CPPv3N24hubble_sat_packet_frames5frameE"></span><span id="_CPPv2N24hubble_sat_packet_frames5frameE"></span><span id="hubble_sat_packet_frames::frame__hubble_sat_packet_framesA"></span><span class="target" id="structhubble__sat__packet__frames_1a3a88207f0ff45289cb355d2084c566f9"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv424hubble_sat_packet_frames" title="hubble_sat_packet_frames"><span class="n"><span class="pre">hubble_sat_packet_frames</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">frame</span></span></span><span class="p"><span class="pre">[</span></span><span class="n"><span class="pre">HUBBLE_PACKET_FRAME_MAX_SIZE</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#_CPPv4N24hubble_sat_packet_frames5frameE" title="Link to this definition"></a><br /></dt>
 <dd><p>Individual frames derived from a Hubble packet. </p>
 </dd></dl>
 
 <dl class="cpp var">
 <dt class="sig sig-object cpp" id="_CPPv4N24hubble_sat_packet_frames23total_number_of_symbolsE">
 <span id="_CPPv3N24hubble_sat_packet_frames23total_number_of_symbolsE"></span><span id="_CPPv2N24hubble_sat_packet_frames23total_number_of_symbolsE"></span><span id="hubble_sat_packet_frames::total_number_of_symbols__s"></span><span class="target" id="structhubble__sat__packet__frames_1a961dc4848ee16ea2c68e83adec9b5b2b"></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">total_number_of_symbols</span></span></span><a class="headerlink" href="#_CPPv4N24hubble_sat_packet_frames23total_number_of_symbolsE" title="Link to this definition"></a><br /></dt>
-<dd><p>Total number of symbols used. The number of frame is (int)ceil(total_number_of_symbols / HUBBLE_PACKET_FRAME_PAYLOAD_MAX_SIZE) </p>
+<dd><p>Total number of symbols used. The number of frame is (int)ceil(total_number_of_symbols / HUBBLE_PACKET_FRAME_PAYLOAD_MAX_SIZE). </p>
 </dd></dl>
 
 </div>
@@ -914,6 +1001,21 @@ The drift is estimated from the device’s Time Drift Rate (TDR), configured thr
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>0 on success, negative error code on failure. </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv422hubble_sat_port_deinitv">
+<span id="_CPPv322hubble_sat_port_deinitv"></span><span id="_CPPv222hubble_sat_port_deinitv"></span><span id="hubble_sat_port_deinit__void"></span><span class="target" id="group__hubble__sat__radio__port_1gac25c7dc0f4eb0176c406502e1c9d913e"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">hubble_sat_port_deinit</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv422hubble_sat_port_deinitv" title="Link to this definition"></a><br /></dt>
+<dd><p>De-initialize the satellite radio port. </p>
+<p>Releases the resources taken by <a class="reference internal" href="#group__hubble__sat__radio__port_1ga9d34f62766065627647d14151965d942"><span class="std std-ref">hubble_sat_port_init()</span></a>, so that it can be called again. It is called by <a class="reference internal" href="core.html#group__hubble__api_1ga3376720593cb5dae4d013f69a316a33c"><span class="std std-ref">hubble_deinit()</span></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return values<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>0</strong> – Success. </p></li>
+<li><p><strong>-EBUSY</strong> – Resources are in use, nothing was released. </p></li>
+</ul>
 </dd>
 </dl>
 </dd></dl>
@@ -1026,7 +1128,7 @@ The drift is estimated from the device’s Time Drift Rate (TDR), configured thr
 
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="ble.html" class="btn btn-neutral float-left" title="BLE Network API" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../configuration/index.html" class="btn btn-neutral float-right" title="Configuration Options" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="challenge.html" class="btn btn-neutral float-right" title="Challenge-Response API" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

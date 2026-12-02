@@ -17,8 +17,8 @@ By the end of this guide you will know how to:
 Supported Devices and SDK Version
 **********************************
 
-The Hubble Device SDK currently supports **SimpleLink Low Power F3 SDK v9.20**.
-If you require support for a different version, `contact us <mailto:support@hubble.com>`_.
+The SimpleLink Low Power F3 SDK versions validated with each Hubble Device SDK
+release are listed in :ref:`hubble_compatibility_matrix`.
 
 The following TI SimpleLink device families are supported:
 
@@ -230,6 +230,12 @@ options to your project's ``.syscfg`` file.
 
 .. include:: ../common/data-requirements.rst
    :start-after: hubble-integration-data-requirements
+
+
+.. _ti_device_key:
+
+.. include:: ../common/handling-device-key.rst
+   :start-after: hubble-integration-device-key
 
 
 .. _ti_sat_sdk_init:

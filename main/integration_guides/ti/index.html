@@ -12,7 +12,7 @@
       <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
       <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=d42fa807" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=1ff6e888" />
       <link rel="stylesheet" type="text/css" href="../../_static/tabs.css?v=a5c4661c" />
 
   
@@ -35,7 +35,7 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="ESP-IDF Integration Guide" href="../esp-idf/index.html" />
+    <link rel="next" title="SiLabs (FreeRTOS) Integration Guide" href="../silabs/index.html" />
     <link rel="prev" title="Nordic nRF Connect SDK Integration Guide" href="../ncs/index.html" />
   <meta name="docs-base-path" content="/hubble-device-sdk/">
   <meta name="color-scheme" content="dark light">
@@ -148,6 +148,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../satellite/reliability.html">Reliability and Power Consumption</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../satellite/clock-drift.html">Clock Drift Compensation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../satellite/board-support.html">Supporting New Boards</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../satellite/companion-tool.html">Dual-Stack Companion Tool</a></li>
 </ul>
 </li>
 </ul>
@@ -172,11 +173,19 @@
 <li class="toctree-l3"><a class="reference internal" href="../../quickstart/ti/index.html#building-the-application">Building the Application</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../../quickstart/silabs/index.html">SiLabs Simplicity SDK</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../quickstart/silabs/index.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../quickstart/silabs/index.html#installing-the-extension">Installing the Extension</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../quickstart/silabs/index.html#adding-hubble-network-to-a-project">Adding Hubble Network to a Project</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../quickstart/silabs/index.html#configuration">Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../quickstart/silabs/index.html#building-and-running-your-first-application">Building and Running Your First Application</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../../quickstart/esp-idf/index.html">ESP-IDF</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../quickstart/esp-idf/index.html#prerequisites">Prerequisites</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../quickstart/esp-idf/index.html#adding-hubble-network-to-an-esp-idf-project">Adding Hubble Network to an ESP-IDF Project</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../quickstart/esp-idf/index.html#enabling-hubble-modules">Enabling Hubble Modules</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../quickstart/esp-idf/index.html#satellite-network-on-esp32-c6-required-phy-blob">Satellite Network on ESP32-C6: Required PHY Blob</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../quickstart/esp-idf/index.html#satellite-network-required-phy-blob">Satellite Network: Required PHY Blob</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../quickstart/bare-metal/index.html">Bare Metal</a><ul>
@@ -202,6 +211,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../ncs/index.html#board-bring-up">Board Bring-Up</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../ncs/index.html#project-configuration">Project Configuration</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../ncs/index.html#preparing-for-satellite-transmission">Preparing for Satellite Transmission</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ncs/index.html#handling-the-hubble-device-key">Handling the Hubble Device Key</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../ncs/index.html#initializing-the-hubble-device-sdk">Initializing the Hubble Device SDK</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../ncs/index.html#the-pass-prediction-loop">The Pass Prediction Loop</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../ncs/index.html#building-and-flashing">Building and Flashing</a></li>
@@ -217,12 +227,29 @@
 <li class="toctree-l3"><a class="reference internal" href="#sdk-setup">SDK Setup</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#project-configuration">Project Configuration</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#preparing-for-satellite-transmission">Preparing for Satellite Transmission</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#handling-the-hubble-device-key">Handling the Hubble Device Key</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#initializing-the-hubble-device-sdk">Initializing the Hubble Device SDK</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#the-pass-prediction-loop">The Pass Prediction Loop</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#building-and-flashing">Building and Flashing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#verifying-the-application">Verifying the Application</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#troubleshooting">Troubleshooting</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#next-steps">Next Steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../silabs/index.html">SiLabs (FreeRTOS) Integration Guide</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../silabs/index.html#supported-devices-and-sdk-version">Supported Devices and SDK Version</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../silabs/index.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../silabs/index.html#create-your-hubble-account">Create your Hubble Account</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../silabs/index.html#sdk-setup">SDK Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../silabs/index.html#project-configuration">Project Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../silabs/index.html#preparing-for-satellite-transmission">Preparing for Satellite Transmission</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../silabs/index.html#handling-the-hubble-device-key">Handling the Hubble Device Key</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../silabs/index.html#initializing-the-hubble-device-sdk">Initializing the Hubble Device SDK</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../silabs/index.html#the-pass-prediction-loop">The Pass Prediction Loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../silabs/index.html#building-and-flashing">Building and Flashing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../silabs/index.html#verifying-the-application">Verifying the Application</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../silabs/index.html#troubleshooting">Troubleshooting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../silabs/index.html#next-steps">Next Steps</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../esp-idf/index.html">ESP-IDF Integration Guide</a><ul>
@@ -232,6 +259,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../esp-idf/index.html#sdk-setup">SDK Setup</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../esp-idf/index.html#project-configuration">Project Configuration</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../esp-idf/index.html#preparing-for-satellite-transmission">Preparing for Satellite Transmission</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../esp-idf/index.html#handling-the-hubble-device-key">Handling the Hubble Device Key</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../esp-idf/index.html#initializing-the-hubble-device-sdk">Initializing the Hubble Device SDK</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../esp-idf/index.html#the-pass-prediction-loop">The Pass Prediction Loop</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../esp-idf/index.html#building-and-flashing">Building and Flashing</a></li>
@@ -292,6 +320,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../../releases/index.html#release-model">Release Model</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../releases/index.html#version-components">Version Components</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../releases/index.html#versioning-rules">Versioning Rules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../releases/index.html#development-versions">Development Versions</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../releases/index.html#release-types">Release Types</a><ul>
@@ -311,6 +340,9 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../releases/index.html#migration-and-upgrade-guidance">Migration and Upgrade Guidance</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../releases/index.html#release-notes">Release Notes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../releases/compatibility.html">Compatibility</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../releases/3.2.html">Release 3.2.0</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../releases/3.1.html">Release 3.1.0</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../releases/3.0.html">Release 3.0.0</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../releases/2.0.html">Release 2.0.0</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../releases/1.0.html">Release 1.0.0</a></li>
@@ -329,6 +361,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../api/satellite.html#port-apis">Port APIs</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/challenge.html">Challenge-Response API</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../configuration/index.html">Configuration Options</a></li>
@@ -390,8 +423,8 @@ transmissions.</p></li>
 </ul>
 <section id="supported-devices-and-sdk-version">
 <h2>Supported Devices and SDK Version<a class="headerlink" href="#supported-devices-and-sdk-version" title="Link to this heading"></a></h2>
-<p>The Hubble Device SDK currently supports <strong>SimpleLink Low Power F3 SDK v9.20</strong>.
-If you require support for a different version, <a class="reference external" href="mailto:support&#37;&#52;&#48;hubble&#46;com">contact us</a>.</p>
+<p>The SimpleLink Low Power F3 SDK versions validated with each Hubble Device SDK
+release are listed in <a class="reference internal" href="../../releases/compatibility.html#hubble-compatibility-matrix"><span class="std std-ref">Compatibility</span></a>.</p>
 <p>The following TI SimpleLink device families are supported:</p>
 <table class="docutils align-default">
 <colgroup>
@@ -451,9 +484,10 @@ respective release notes.</p>
 <h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
 <p>Before starting, ensure you have the following:</p>
 <ul class="simple">
-<li><p><strong>A supported development kit or custom board</strong> with a PA or FEM capable of
-at least +20 dBm transmit output power. The Hubble satellite link budget
-requires this minimum output to reach the network reliably.</p></li>
+<li><p><strong>A supported development kit or custom board</strong> with a power amplifier (PA)
+or front-end module (FEM) capable of at least +20 dBm transmit output power.
+The Hubble satellite link budget requires this minimum output to reach the
+network reliably.</p></li>
 <li><p><strong>An antenna tuned to the Hubble satellite frequency band</strong>, connected to
 the RF output of the PA or FEM.</p></li>
 <li><p><strong>A Hubble account and API key</strong> to fetch ephemeris data for pass prediction.</p></li>
@@ -635,7 +669,9 @@ hard-coded directly in firmware:</p>
 </div>
 <p>For mobile devices, location can be obtained from an onboard GPS module if
 present, or provisioned at runtime from a companion app. For example,
-delivered over BLE from a phone/gateway that has GPS access.</p>
+delivered over BLE from a phone/gateway that has GPS access. The
+<a class="reference internal" href="../../satellite/companion-tool.html#hubble-satellite-companion-tool"><span class="std std-ref">Dual-Stack Companion Tool</span></a> is a host-side reference for this flow:
+it provisions time, location and orbital parameters over BLE in one step.</p>
 </section>
 <section id="orbital-parameters">
 <h3>Orbital Parameters<a class="headerlink" href="#orbital-parameters" title="Link to this heading"></a></h3>
@@ -653,6 +689,75 @@ python<span class="w"> </span>tools/orbital_params_fetch.py<span class="w"> </sp
 </div>
 <p>See <a class="reference internal" href="../../satellite/index.html#hubble-satellite-orbital-params"><span class="std std-ref">Orbital Parameters (Satellites information)</span></a> for details on the generated format
 and how to register the array with the SDK.</p>
+</section>
+</section>
+<section id="handling-the-hubble-device-key">
+<span id="ti-device-key"></span><h2>Handling the Hubble Device Key<a class="headerlink" href="#handling-the-hubble-device-key" title="Link to this heading"></a></h2>
+<p>Every device authenticates to the Hubble Network with a cryptographic key
+issued by the Hubble Platform API. The key is either AES-128 or AES-256, and
+its size must match the size the SDK was built for
+(<code class="docutils literal notranslate"><span class="pre">CONFIG_HUBBLE_NETWORK_KEY_128</span></code> or <code class="docutils literal notranslate"><span class="pre">CONFIG_HUBBLE_NETWORK_KEY_256</span></code>,
+exposed in bytes as <code class="docutils literal notranslate"><span class="pre">CONFIG_HUBBLE_KEY_SIZE</span></code>). Requesting a key of one size
+and building for the other fails at initialization.</p>
+<p>The key reaches the SDK through <code class="docutils literal notranslate"><span class="pre">hubble_init()</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">hubble_init</span><span class="p">(</span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">initial_time</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">key</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>The SDK stores the pointer you hand it and does <strong>not</strong> copy the key
+material. The buffer must stay valid for as long as the SDK is in use, so
+it cannot be a stack or otherwise temporary buffer. Give it static storage
+duration.</p>
+</div>
+<p>Passing <code class="docutils literal notranslate"><span class="pre">NULL</span></code> defers the key; supply it later with <code class="docutils literal notranslate"><span class="pre">hubble_key_set()</span></code>
+before requesting any advertisement.</p>
+<p>There are two common ways to get a key onto a device. Not every platform
+supports both, and some offer further options; see the platform-specific notes
+that follow.</p>
+<section id="embedding-the-key-at-build-time">
+<h3>Embedding the Key at Build Time<a class="headerlink" href="#embedding-the-key-at-build-time" title="Link to this heading"></a></h3>
+<p>This is the recommended method for production applications. It is the simplest
+option to automate in a build, and the only one that provisions the initial
+time in the same step. The key material still lives in the firmware image, so
+treat the image as a secret.</p>
+<p>To embed the key at build time, point <code class="docutils literal notranslate"><span class="pre">embed_key_time.py</span></code> at &lt;your_src_dir&gt;/:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>tools/embed_key_time.py<span class="w"> </span>-b<span class="w"> </span>/path/to/key<span class="w"> </span>-o<span class="w"> </span>&lt;your_src_dir&gt;/
+</pre></div>
+</div>
+<p>This writes <code class="docutils literal notranslate"><span class="pre">&lt;your_src_dir&gt;/key.c</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;your_src_dir&gt;/time.c</span></code>, defining <code class="docutils literal notranslate"><span class="pre">master_key</span></code> and
+<code class="docutils literal notranslate"><span class="pre">unix_time</span></code>. Both symbols are declared <code class="docutils literal notranslate"><span class="pre">static</span></code>, so the generated <code class="docutils literal notranslate"><span class="pre">.c</span></code>
+files are meant to be included into the translation unit that uses them rather
+than compiled separately. Include them into the translation unit that calls
+<code class="docutils literal notranslate"><span class="pre">hubble_init()</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"key.c"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"time.c"</span>
+
+<span class="cm">/* ... */</span>
+
+<span class="n">err</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hubble_init</span><span class="p">(</span><span class="n">unix_time</span><span class="p">,</span><span class="w"> </span><span class="n">master_key</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>See any of the <code class="docutils literal notranslate"><span class="pre">ble-beacon</span></code> samples for a complete example.</p>
+</section>
+<section id="supplying-the-key-from-project-configuration">
+<h3>Supplying the Key from Project Configuration<a class="headerlink" href="#supplying-the-key-from-project-configuration" title="Link to this heading"></a></h3>
+<p>Use this for debugging and testing only. Production applications should embed
+the key at build time instead.</p>
+<p>Rather than generating source, the application can carry the key as a
+base64-encoded string in its own build configuration and decode it at runtime
+before calling <code class="docutils literal notranslate"><span class="pre">hubble_init()</span></code>. Decode into a buffer with static storage
+duration, and verify that the decoded length matches <code class="docutils literal notranslate"><span class="pre">CONFIG_HUBBLE_KEY_SIZE</span></code>
+before using it.</p>
+<p>This supplies only the key. The initial time passed to <code class="docutils literal notranslate"><span class="pre">hubble_init()</span></code> has to
+be obtained separately, by whatever means suits the device: a real-time clock,
+a network time source, or provisioning from a companion application.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The SDK does not define a configuration option for the key. Declare one in
+your own application and name it to suit your project; the option names
+used in the platform notes that follow are illustrative.</p>
+</div>
 </section>
 </section>
 <section id="initializing-the-hubble-device-sdk">
@@ -999,7 +1104,7 @@ with and without a real-time clock.</p></li>
 
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="../ncs/index.html" class="btn btn-neutral float-left" title="Nordic nRF Connect SDK Integration Guide" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../esp-idf/index.html" class="btn btn-neutral float-right" title="ESP-IDF Integration Guide" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../silabs/index.html" class="btn btn-neutral float-right" title="SiLabs (FreeRTOS) Integration Guide" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

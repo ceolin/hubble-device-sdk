@@ -130,8 +130,6 @@ hr,
 #search-results .search li:first-child,
 #search-results .search li {
     border: none;
-    margin-left: -60px;
-    margin-right: -60px;
 }
 
 /* JavaScript documentation directives */
@@ -233,9 +231,12 @@ html.writer-html5 .rst-content dl[class]:not(.option-list):not(.field-list):not(
     color: var(--highlight-return-type-color);
 }
 
-footer,
-#search-results .context {
+footer {
     color: var(--footer-color);
+}
+
+#search-results .context {
+    color: var(--body-color);
 }
 
 /* Icon tweaks */
@@ -329,6 +330,23 @@ a.icon-home:visited {
 .wy-table-responsive table.wrap-normal td,
 .wy-table-responsive table.wrap-normal th {
     white-space: normal;
+}
+
+/* Center header and body cells per table */
+.rst-content table.docutils.align-center th,
+.rst-content table.docutils.align-center td {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.rst-content table.docutils.align-center .line-block {
+    margin-bottom: 0;
+}
+
+.rst-content table.docutils.align-center th.stub {
+    background-color: var(--table-header-background-color);
+    border-color: var(--table-borders);
+    font-weight: 500;
 }
 
 /* Make sure not to wrap keyboard shortcuts */
@@ -1549,4 +1567,10 @@ html.writer-html5 .rst-content dl.field-list>dd {
         padding: 8px 16px;
         border-radius: 0 0.3rem 0.3rem 0;
     }
+}
+
+/* Space between a tutorial image and the next step */
+.rst-content img.step-image {
+    margin-top: 0.5em;
+    margin-bottom: 1em;
 }

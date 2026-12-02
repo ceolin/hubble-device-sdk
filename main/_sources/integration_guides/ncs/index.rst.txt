@@ -20,28 +20,32 @@ By the end of this guide you will know how to:
 Supported NCS Version and Boards
 *********************************
 
-The Hubble Device SDK currently supports **NCS v3.4.0**. If you require
-support for a different version, `contact us <mailto:support@hubble.com>`_.
+The NCS versions validated with each Hubble Device SDK release are listed in
+:ref:`hubble_compatibility_matrix`.
 
 Nordic nRF52, nRF53, and nRF54 Series SoCs are supported. The SDK includes
 board API implementations for the following development kits out of the box:
 
 .. list-table::
-   :widths: 50 25 25
+   :widths: 20 25 15 40
    :header-rows: 1
 
    * - Board
      - Target
      - SoC Family
+     - Notes
    * - nRF21540 DK
      - ``nrf21540dk/nrf52840``
      - nRF52
+     - nRF52840 max +8 dBm; on-board nRF21540 FEM reaches +20 dBm
    * - Nordic Thingy:53
      - ``thingy53/nrf5340/cpunet``
      - nRF53
+     - nRF5340 max +3 dBm; on-board nRF21540 FEM reaches +20 dBm
    * - nRF54L15 DK
      - ``nrf54l15dk/nrf54l15/cpuapp``
      - nRF54
+     - nRF54L15 max +8 dBm; external amplifier required to reach +20 dBm
 
 For custom boards, refer to the :ref:`board bring-up <ncs_sat_board_bringup>`
 section.
@@ -340,6 +344,48 @@ Other common options for a dual-stack application:
    :start-after: hubble-integration-data-requirements
 
 
+.. _ncs_device_key:
+
+.. include:: ../common/handling-device-key.rst
+   :start-after: hubble-integration-device-key
+
+
+To supply the key from configuration, declare a string option in your
+application's ``Kconfig`` and decode it at runtime with Zephyr's
+``base64_decode()``, into a buffer with static storage duration:
+
+.. code-block:: c
+
+   #include <zephyr/sys/base64.h>
+
+   static uint8_t _hubble_key[CONFIG_HUBBLE_KEY_SIZE];
+
+   /* ... */
+
+   if (strlen(CONFIG_HUBBLE_DEVICE_KEY) != 0) {
+       size_t olen;
+
+       err = base64_decode(_hubble_key, sizeof(_hubble_key), &olen,
+                           CONFIG_HUBBLE_DEVICE_KEY,
+                           strlen(CONFIG_HUBBLE_DEVICE_KEY));
+
+       if (err != 0) {
+           LOG_ERR("Invalid key provided!");
+           return -EINVAL;
+       }
+
+       if (olen != sizeof(_hubble_key)) {
+           LOG_ERR("Invalid key length provided!");
+           return -EINVAL;
+       }
+   }
+
+   /* unix_time_ms is obtained separately, as described above. */
+   err = hubble_init(unix_time_ms, _hubble_key);
+
+See ``samples/zephyr/sat-dual-stack`` for a complete example.
+
+
 .. include:: ../common/sdk-init.rst
    :start-after: hubble-integration-sdk-init
 
@@ -421,6 +467,15 @@ the Multiprotocol Service Layer (MPSL) for BLE and satellite radio coexistence:
 
    west build -p -b <your_board> <your_app> -S ncs-dual-stack
    west flash
+
+MPSL sets the default gain of the nRF21540 FEM to 10 dB. It must be set to 20 dB
+for satellite transmissions. The ``ncs-dual-stack`` snippet handles this for the
+``nrf21540dk/nrf52840`` target. For other boards using the nRF21540 FEM, set the
+gain to 20 dB with this Kconfig:
+
+.. code-block:: kconfig
+
+   CONFIG_MPSL_FEM_NRF21540_TX_GAIN_DB=20
 
 
 Verifying the Application

@@ -17,17 +17,25 @@ By the end of this guide you will know how to:
 Supported Devices and SDK Version
 **********************************
 
-The Hubble Device SDK currently supports **ESP-IDF v6.0**. If you require
-support for a different version, `contact us <mailto:support@hubble.com>`_.
+The ESP-IDF versions validated with each Hubble Device SDK release are listed
+in :ref:`hubble_compatibility_matrix`.
+
+Supported Devices
+=================
 
 .. list-table::
-   :widths: 40 60
+   :widths: 25 25 50
    :header-rows: 1
 
    * - SoC
+     - ``IDF_TARGET``
      - Notes
    * - ESP32-C6
+     - ``esp32c6``
      - RISC-V, 20 dBm integrated PA
+   * - ESP32-S31
+     - ``esp32s31``
+     - Dual-core RISC-V, 20 dBm integrated PA
 
 
 .. include:: ../common/prerequisites.rst
@@ -43,8 +51,9 @@ SDK Setup
 Install ESP-IDF
 ===============
 
-Follow the `ESP-IDF Getting Started guide`_ to install ESP-IDF v6.0 and all
-required dependencies. Once installed, source the export script to set up the
+Follow the `ESP-IDF Getting Started guide`_ to install a supported ESP-IDF
+version (see :ref:`hubble_compatibility_matrix`) and all required
+dependencies. Once installed, source the export script to set up the
 environment:
 
 .. code-block:: bash
@@ -77,29 +86,39 @@ See ``samples/esp-idf/sat-dual-stack/CMakeLists.txt`` for a complete reference.
 
 .. _esp_idf_sat_phy_blob:
 
-Fetch the Satellite PHY Blob (ESP32-C6)
-========================================
+Fetch the Satellite PHY Blob
+============================
 
-.. important::
+Depending on the SoC and ESP-IDF version, the shipped ``libphy`` may not
+include the PHY API required by the Satellite Network module. In that case,
+swap in the Early Access (EA) blob from Espressif before building:
 
-   The Satellite Network module requires a PHY library blob from Espressif
-   that is currently in Early Access (EA). The ``libphy`` shipped with
-   ESP-IDF does **not** include this API yet and must be swapped in manually
-   before building.
+.. list-table::
+   :widths: 20 35 25 20
+   :header-rows: 1
 
-#. Download the Espressif PHY blob:
+   * - SoC
+     - PHY blob
+     - Required for version
+     - ``IDF_TARGET``
+   * - ESP32-C6
+     - `libphy_C6_20260317_c83212e.zip`_
+     - ESP-IDF < v6.1
+     - ``esp32c6``
+   * - ESP32-S31
+     - `libphy_S31_20260728_e963440.zip`_
+     - All ESP-IDF
+     - ``esp32s31``
 
-   `libphy_C6_20260317_c83212e.zip`_
+#. Download the PHY blob for your SoC from the table above.
 
-#. Unzip and copy the extracted ``*.a`` files into your ESP-IDF installation:
+#. Unzip it and copy the extracted ``*.a`` files into your ESP-IDF
+   installation, replacing ``<IDF_TARGET>`` with your target:
 
    .. code-block:: bash
 
-      unzip "libphy_C6_20260317_c83212e.zip"
-      cp *.a $IDF_PATH/components/esp_phy/lib/esp32c6/
-
-This step is temporary. Once Espressif ships the API upstream, the blob swap
-will no longer be needed.
+      unzip "<blob>.zip"
+      cp *.a $IDF_PATH/components/esp_phy/lib/<IDF_TARGET>/
 
 
 .. _esp_idf_sat_project_config:
@@ -149,16 +168,69 @@ In your ``main/CMakeLists.txt``, declare the required component dependencies:
 .. code-block:: cmake
 
    idf_component_register(SRCS ${YOUR_APP_SOURCES}
-                          PRIV_REQUIRES bt nvs_flash esp_timer hubblenetwork-sdk
+                          PRIV_REQUIRES bt mbedtls nvs_flash esp_timer hubblenetwork-sdk
                           INCLUDE_DIRS ".")
 
 ``bt`` and ``hubblenetwork-sdk`` are required for the dual-stack. ``nvs_flash``
 is required by NimBLE. ``esp_timer`` is used in the reference sample for pass
-scheduling, however, any timer peripheral works.
+scheduling, however, any timer peripheral works. ``mbedtls`` is only required
+if your application decodes a base64-encoded key at runtime, as described in
+:ref:`esp_idf_device_key`.
 
 
 .. include:: ../common/data-requirements.rst
    :start-after: hubble-integration-data-requirements
+
+
+.. _esp_idf_device_key:
+
+.. include:: ../common/handling-device-key.rst
+   :start-after: hubble-integration-device-key
+
+
+To supply the key from configuration, declare a string option in your
+component's ``Kconfig.projbuild`` and set it in ``sdkconfig.defaults`` or
+through ``idf.py menuconfig``:
+
+.. code-block:: kconfig
+
+   # Hubble Device Key
+   CONFIG_HUBBLE_DEVICE_KEY="your-device-key"
+
+Decode it before handing it to ``hubble_init()``. This is the case that
+requires ``mbedtls`` in your component's ``PRIV_REQUIRES``:
+
+.. code-block:: c
+
+   #include "mbedtls/base64.h"
+
+   static uint8_t _hubble_key[CONFIG_HUBBLE_KEY_SIZE];
+
+   /* ... */
+
+   if (strlen(CONFIG_HUBBLE_DEVICE_KEY) != 0) {
+       size_t outlen = 0;
+
+       ret = mbedtls_base64_decode(
+           _hubble_key, sizeof(_hubble_key), &outlen,
+           (const unsigned char *)CONFIG_HUBBLE_DEVICE_KEY,
+           strlen(CONFIG_HUBBLE_DEVICE_KEY));
+
+       if (ret != 0) {
+           ESP_LOGE(APP_TAG, "Invalid key provided!");
+           return;
+       }
+
+       if (outlen != sizeof(_hubble_key)) {
+           ESP_LOGE(APP_TAG, "Invalid key length provided!");
+           return;
+       }
+   }
+
+   /* unix_time_ms is obtained separately, as described above. */
+   ret = hubble_init(unix_time_ms, _hubble_key);
+
+See ``samples/esp-idf/sat-dual-stack`` for a complete example.
 
 
 .. include:: ../common/sdk-init.rst
@@ -255,11 +327,12 @@ their effect on power consumption.
 Building and Flashing
 *********************
 
-Set the target, build, flash, and open the serial monitor:
+Set the target, build, flash, and open the serial monitor. Replace
+``<IDF_TARGET>`` with the value for your SoC from `Supported Devices`_:
 
 .. code-block:: bash
 
-   idf.py set-target esp32c6
+   idf.py set-target <IDF_TARGET>
    idf.py build flash monitor
 
 
@@ -336,7 +409,8 @@ Build fails with missing PHY symbols
 
 **Symptom:** Linker error referencing undefined symbols.
 
-**Cause:** The EA PHY blob was not swapped into the ESP-IDF installation.
+**Cause:** The EA PHY blob required for your SoC and ESP-IDF version was not
+swapped into the ESP-IDF installation.
 
 **Fix:** Follow the :ref:`esp_idf_sat_phy_blob` steps in the SDK Setup section.
 
@@ -372,3 +446,4 @@ Further Reading
 .. _Espressif's IoT Development Framework: https://docs.espressif.com/projects/esp-idf/en/latest/esp32c6/index.html
 .. _ESP-IDF Getting Started guide: https://docs.espressif.com/projects/esp-idf/en/latest/esp32c6/get-started/index.html
 .. _libphy_C6_20260317_c83212e.zip: https://dl.espressif.com/AE/libphy_C6_20260317_c83212e%20(2).zip
+.. _libphy_S31_20260728_e963440.zip: https://dl.espressif.com/AE/libphy_S31_20260728_e963440.zip
