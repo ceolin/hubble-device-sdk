@@ -8,6 +8,7 @@
 #define INCLUDE_HUBBLE_SAT_H
 
 #include <errno.h>
+#include <stddef.h>
 #include <stdint.h>
 
 #include <hubble/sat/packet.h>
@@ -26,40 +27,63 @@ extern "C" {
 /**
  * @brief Satellite transmission mode
  *
- * It tells what is the desired reliability when transmitting
- * a packet. Higher reliability consumes higher power because it increases the
- * number of retries.
+ * Use one of the predefined modes or pass a pointer to your own.
  *
- * @note The retry counts listed below are baselines. Extra retries are
- *       added to compensate for the device's clock drift accumulated since
- *       the last time synchronization: one additional retry is added for
- *       every full retransmission interval worth of drift. The longer the
- *       device goes without synchronizing its clock, the more retries are
- *       performed. Modes with no retries (@ref HUBBLE_SAT_RELIABILITY_NONE)
- *       are not affected.
+ * @ref hubble_sat_packet_send() spreads the transmissions over 160 seconds:
+ * the packet is transmitted 160 / @p interval_s times, at least once.
  *
- *       The drift is estimated from the device's Time Drift Rate (TDR),
- *       configured through @c CONFIG_HUBBLE_SAT_NETWORK_DEVICE_TDR and
- *       expressed in parts per million (PPM). The accumulated drift is
- *       computed as (time since last sync) * TDR, so a higher TDR yields
- *       more additional retries for the same elapsed time.
+ * @note @ref hubble_sat_packet_send() adds one transmission for every full
+ *       @p interval_s of clock drift since the last time synchronization, up
+ *       to @p tx_count_max transmissions in total. The drift is estimated from
+ *       @c CONFIG_HUBBLE_SAT_NETWORK_DEVICE_TDR.
  */
-enum hubble_sat_transmission_mode {
-	/** No retries. The packet is transmitted one time. */
-	HUBBLE_SAT_RELIABILITY_NONE,
+struct hubble_sat_transmission_mode {
+	/** Time between consecutive transmissions, in seconds. 0 is treated as 1. */
+	uint8_t interval_s;
 	/**
-	 * Good balance between reliability and power consumption.
-	 * The packet is transmitted 8 times with a 20 second interval
-	 * between transmissions.
+	 * Maximum number of transmissions of one send call, drift compensation
+	 * included. 0 is invalid.
 	 */
-	HUBBLE_SAT_RELIABILITY_NORMAL,
-	/**
-	 * High reliability and higher power consumption.
-	 * The packet is transmitted 16 times with a 10 second interval
-	 * between transmissions.
-	 */
-	HUBBLE_SAT_RELIABILITY_HIGH,
+	uint8_t tx_count_max;
 };
+
+/**
+ * No retries. @ref hubble_sat_packet_send() transmits the packet exactly one
+ * time, without drift compensation. Not valid for
+ * @ref hubble_sat_packet_pass_send().
+ *
+ * Expands to NULL, so it is not a pointer to a
+ * @ref hubble_sat_transmission_mode and must not be dereferenced.
+ */
+#define HUBBLE_SAT_RELIABILITY_NONE NULL
+
+/** Preset behind @ref HUBBLE_SAT_RELIABILITY_NORMAL. */
+extern const struct hubble_sat_transmission_mode hubble_sat_reliability_normal;
+
+/** Preset behind @ref HUBBLE_SAT_RELIABILITY_HIGH. */
+extern const struct hubble_sat_transmission_mode hubble_sat_reliability_high;
+
+/**
+ * Good balance between reliability and power consumption.
+ * The packet is transmitted 8 times with a 20 second interval
+ * between transmissions, and at most 255 times with drift
+ * compensation.
+ *
+ * Expands to the address of a constant object, so it can be stored and
+ * compared.
+ */
+#define HUBBLE_SAT_RELIABILITY_NORMAL (&hubble_sat_reliability_normal)
+
+/**
+ * High reliability and higher power consumption.
+ * The packet is transmitted 16 times with a 10 second interval
+ * between transmissions, and at most 255 times with drift
+ * compensation.
+ *
+ * Expands to the address of a constant object, so it can be stored and
+ * compared.
+ */
+#define HUBBLE_SAT_RELIABILITY_HIGH (&hubble_sat_reliability_high)
 
 /**
  * @brief Transmit a packet using the Hubble satellite communication system.
@@ -72,25 +96,36 @@ enum hubble_sat_transmission_mode {
  *
  * @param packet A pointer to the @ref hubble_sat_packet structure containing
  *               the data to be transmitted.
- * @param mode   Desired reliability for the transmission.
+ * @param mode   Desired reliability for the transmission: one of
+ *               @ref HUBBLE_SAT_RELIABILITY_NONE (NULL, one transmission),
+ *               @ref HUBBLE_SAT_RELIABILITY_NORMAL,
+ *               @ref HUBBLE_SAT_RELIABILITY_HIGH, or a pointer to an
+ *               application-defined @ref hubble_sat_transmission_mode.
  *
- * @return 0 on successful transmission, or a negative error code on failure.
+ * @retval 0 on successful transmission
+ * @retval -EINVAL if @p packet is NULL or the @c tx_count_max field of
+ *         @p mode is 0
+ * @retval <0 other negative error code if the transmission failed
  *
  * @warning This function checks if the packet is NULL but does not perform
  *          any validation on the packet structure. It is the caller's
  *          responsibility to ensure the packet is correctly formatted.
  */
 int hubble_sat_packet_send(const struct hubble_sat_packet *packet,
-			   enum hubble_sat_transmission_mode mode);
+			   const struct hubble_sat_transmission_mode *mode);
 
 /**
  * @brief Transmit a packet during a predicted satellite pass.
  *
  * This function sends a packet over the satellite communication channel,
  * for the duration of time provided in the satellite pass info.
- * The pass duration is used to derive the number of retransmissions,
- * so the packet is transmitted as many times as possible while the satellite
- * is overhead.
+ * The number of transmissions is the pass duration divided by the
+ * @c interval_s of @p mode (at least 1, at most the @c tx_count_max of
+ * @p mode), so the packet is
+ * transmitted as many times as possible while the satellite is overhead.
+ * An @c interval_s of zero is treated as one second, so the packet is
+ * transmitted once for every second of the pass. No drift compensation is
+ * added.
  *
  * @note This function is blocking: it does not return until the transmission
  *       window defined by the pass has completed.
@@ -107,22 +142,26 @@ int hubble_sat_packet_send(const struct hubble_sat_packet *packet,
  *
  * @param packet A pointer to the @ref hubble_sat_packet structure containing
  *               the data to be transmitted.
- * @param mode   Desired reliability for the transmission.
+ * @param mode   Desired reliability for the transmission:
+ *               @ref HUBBLE_SAT_RELIABILITY_NORMAL,
+ *               @ref HUBBLE_SAT_RELIABILITY_HIGH, or a pointer to an
+ *               application-defined @ref hubble_sat_transmission_mode. Only
+ *               @c interval_s is used.
  * @param pass   A pointer to the @ref hubble_sat_pass_info structure describing
  *               the satellite pass window.
  *
  * @retval 0 on successful transmission
- * @retval -EINVAL if @p packet or @p pass is NULL, or if @p mode is
- *         @ref HUBBLE_SAT_RELIABILITY_NONE.
+ * @retval -EINVAL if @p packet or @p pass is NULL, if @p mode is
+ *         @ref HUBBLE_SAT_RELIABILITY_NONE (NULL), or if the
+ *         @c tx_count_max field of @p mode is 0.
+ * @retval <0 other negative error code if the transmission failed
  *
  * @warning @ref HUBBLE_SAT_RELIABILITY_NONE is not valid for this function.
  *          A single-shot transmission does not provide coverage across a
- *          satellite pass window, so this function requires a mode that
- *          retries (@ref HUBBLE_SAT_RELIABILITY_NORMAL or
- *          @ref HUBBLE_SAT_RELIABILITY_HIGH).
+ *          satellite pass window.
  */
 int hubble_sat_packet_pass_send(const struct hubble_sat_packet *packet,
-				enum hubble_sat_transmission_mode mode,
+				const struct hubble_sat_transmission_mode *mode,
 				const struct hubble_sat_pass_info *pass);
 
 /**
