@@ -70,7 +70,7 @@ Two caps bound the number of transmissions:
   device has gone without a time sync, so at most 90 min / retry interval
   transmissions are added.
 * The total (the mode's transmissions plus the additional ones) is capped at
-  65535.
+  the ``tx_count_max`` of the mode: 255 for the presets.
 
 In practice these ceilings are only reached by high-PPM oscillators that have
 not synchronized time for many days. At 100 PPM, reaching 90 minutes of
