@@ -64,11 +64,13 @@ more extra retries.
 Maximum Additional Retries
 ==========================
 
-Two caps bound the total number of retries:
+Two caps bound the number of transmissions:
 
 * The drift estimate is capped at **90 minutes** regardless of how long the
-  device has gone without a time sync.
-* The total retry count (baseline + additional) is capped to 90 min / retry interval.
+  device has gone without a time sync, so at most 90 min / retry interval
+  transmissions are added.
+* The total (the mode's transmissions plus the additional ones) is capped at
+  65535.
 
 In practice these ceilings are only reached by high-PPM oscillators that have
 not synchronized time for many days. At 100 PPM, reaching 90 minutes of

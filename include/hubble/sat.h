@@ -44,7 +44,7 @@ struct hubble_sat_transmission_mode {
 	 * Maximum number of transmissions of one send call, drift compensation
 	 * included. 0 is invalid.
 	 */
-	uint8_t tx_count_max;
+	uint16_t tx_count_max;
 };
 
 /**
@@ -207,7 +207,7 @@ int hubble_sat_packet_pass_send(const struct hubble_sat_packet *packet,
  */
 void hubble_sat_packet_sent_cb(const struct hubble_sat_packet *packet,
 			       const struct hubble_sat_packet_frames *frames,
-			       uint8_t tx_index, uint8_t tx_count);
+			       uint16_t tx_index, uint16_t tx_count);
 
 /**
  * @}

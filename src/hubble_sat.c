@@ -51,16 +51,16 @@ uint32_t hubble_internal_time_drift_get(void)
 	return (uint32_t)HUBBLE_MIN(_SAT_MAX_TIME_DRIFT_MSEC, drift_ms);
 }
 
-static uint8_t _additional_retries_count(uint8_t interval_s)
+static uint16_t _additional_retries_count(uint8_t interval_s)
 {
-	uint8_t ret;
+	uint16_t ret;
 	uint32_t drift_ms;
 
 	drift_ms = hubble_internal_time_drift_get();
 
 	HUBBLE_LOG_DEBUG("Time drift since last sync: %u ms", drift_ms);
 
-	ret = HUBBLE_MIN(UINT8_MAX, drift_ms / (1000U * interval_s));
+	ret = HUBBLE_MIN(UINT16_MAX, drift_ms / (1000U * interval_s));
 
 	HUBBLE_LOG_DEBUG("Number of additional retries due TDR: %u", ret);
 
@@ -112,7 +112,8 @@ int hubble_sat_packet_send(const struct hubble_sat_packet *packet,
 			   const struct hubble_sat_transmission_mode *mode)
 {
 	int ret;
-	uint8_t retries, interval_s;
+	uint16_t retries;
+	uint8_t interval_s;
 
 	if (packet == NULL) {
 		return -EINVAL;
@@ -127,7 +128,7 @@ int hubble_sat_packet_send(const struct hubble_sat_packet *packet,
 		}
 
 		interval_s = HUBBLE_MAX(1U, mode->interval_s);
-		retries = HUBBLE_MIN(
+		retries = (uint16_t)HUBBLE_MIN(
 			mode->tx_count_max,
 			HUBBLE_MAX(1U, _SAT_TX_WINDOW_S / interval_s) +
 				_additional_retries_count(interval_s));
@@ -153,7 +154,8 @@ int hubble_sat_packet_pass_send(const struct hubble_sat_packet *packet,
 				const struct hubble_sat_pass_info *pass)
 {
 	int ret;
-	uint8_t retries, interval_s;
+	uint16_t retries;
+	uint8_t interval_s;
 
 	/* A single transmission (no mode) does not cover a pass */
 	if (packet == NULL || pass == NULL || mode == NULL) {
@@ -165,7 +167,7 @@ int hubble_sat_packet_pass_send(const struct hubble_sat_packet *packet,
 	}
 
 	interval_s = HUBBLE_MAX(1U, mode->interval_s);
-	retries = (uint8_t)HUBBLE_MIN(
+	retries = (uint16_t)HUBBLE_MIN(
 		mode->tx_count_max,
 		HUBBLE_MAX(1U, pass->duration / (HUBBLE_MSEC_PER_SEC * interval_s)));
 

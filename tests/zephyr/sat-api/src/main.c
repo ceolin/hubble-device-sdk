@@ -49,7 +49,7 @@ int hubble_sat_board_disable(void)
 	return 0;
 }
 
-static uint8_t _transmission_count;
+static uint16_t _transmission_count;
 static bool _test_hopping = false;
 static int8_t _hopping_info = -1;
 static uint8_t _last_channel = 0;
@@ -62,19 +62,19 @@ static uint8_t _fail_after = 0U;
 
 /* First channel of each successful board transmission */
 static uint8_t _board_channels[_TX_RECORD_MAX];
-static uint8_t _board_tx_count = 0U;
+static uint16_t _board_tx_count = 0U;
 
 #ifdef CONFIG_HUBBLE_SAT_NETWORK_PACKET_SENT_CB
 /* First channel of the frames passed to each callback */
 static uint8_t _sent_cb_channels[_TX_RECORD_MAX];
-static uint8_t _sent_cb_count = 0U;
-static uint8_t _sent_cb_tx_count = 0U;
+static uint16_t _sent_cb_count = 0U;
+static uint16_t _sent_cb_tx_count = 0U;
 static bool _sent_cb_args_ok = true;
 static const struct hubble_sat_packet *_sent_cb_packet = NULL;
 
 void hubble_sat_packet_sent_cb(const struct hubble_sat_packet *packet,
 			       const struct hubble_sat_packet_frames *frames,
-			       uint8_t tx_index, uint8_t tx_count)
+			       uint16_t tx_index, uint16_t tx_count)
 {
 	if ((packet == NULL) || (frames == NULL)) {
 		_sent_cb_args_ok = false;
@@ -281,7 +281,7 @@ ZTEST(sat_test, test_profile)
 	_transmission_count = 4U;
 	err = hubble_sat_packet_send(&pkt, &(struct hubble_sat_transmission_mode){
 						   .interval_s = 40U,
-						   .tx_count_max = UINT8_MAX,
+						   .tx_count_max = UINT16_MAX,
 					   });
 	zassert_ok(err);
 	zassert_equal(0, _transmission_count);
@@ -307,7 +307,7 @@ ZTEST(sat_test, test_profile)
 	_transmission_count = 1U;
 	err = hubble_sat_packet_send(&pkt, &(struct hubble_sat_transmission_mode){
 						   .interval_s = 200U,
-						   .tx_count_max = UINT8_MAX,
+						   .tx_count_max = UINT16_MAX,
 					   });
 	zassert_ok(err);
 	zassert_equal(0, _transmission_count);
@@ -370,7 +370,19 @@ ZTEST(sat_test, test_packet_send_from_pass)
 	err = hubble_sat_packet_pass_send(&pkt,
 					  &(struct hubble_sat_transmission_mode){
 						  .interval_s = 0U,
-						  .tx_count_max = UINT8_MAX,
+						  .tx_count_max = UINT16_MAX,
+					  },
+					  &pass);
+	zassert_ok(err);
+	zassert_equal(0, _transmission_count);
+
+	/* The number of transmissions is not limited to 255 */
+	pass.duration = 300000U;
+	_transmission_count = 300U;
+	err = hubble_sat_packet_pass_send(&pkt,
+					  &(struct hubble_sat_transmission_mode){
+						  .interval_s = 1U,
+						  .tx_count_max = UINT16_MAX,
 					  },
 					  &pass);
 	zassert_ok(err);
@@ -405,7 +417,7 @@ ZTEST(sat_test, test_packet_send_from_pass)
 	err = hubble_sat_packet_pass_send(&pkt,
 					  &(struct hubble_sat_transmission_mode){
 						  .interval_s = 40U,
-						  .tx_count_max = UINT8_MAX,
+						  .tx_count_max = UINT16_MAX,
 					  },
 					  &pass);
 	zassert_ok(err);

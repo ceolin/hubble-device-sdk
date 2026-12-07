@@ -32,11 +32,11 @@ static inline int16_t _time_offset_get_ms(void)
 }
 
 int hubble_sat_port_packet_send(const struct hubble_sat_packet *packet,
-				uint8_t retries, uint8_t interval_s)
+				uint16_t retries, uint8_t interval_s)
 {
 	int ret;
 #ifdef CONFIG_HUBBLE_SAT_NETWORK_PACKET_SENT_CB
-	const uint8_t tx_count = retries;
+	const uint16_t tx_count = retries;
 #endif
 
 	/* Should we add a parameter in the API instead of K_FOREVER ? */
