@@ -11,6 +11,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include <hubble/sat/packet.h>
 
 /* Returns the last time Unix time was synced. It
  * is used to accommodate clock drifts.
@@ -181,5 +182,18 @@ uint32_t hubble_internal_time_drift_get(void);
  * @return Total transmission period in milliseconds.
  */
 uint32_t hubble_internal_sat_transmission_period_get(void);
+
+/**
+ * @brief Get the number of symbols one transmission of a packet takes.
+ *
+ * Counts the preamble, the PHY header with its error correction symbols and
+ * the packet data: the same value hubble_sat_packet_frames_get() stores in
+ * total_number_of_symbols. It does not change the channel hopping state.
+ *
+ * @param packet Packet to transmit. Must not be NULL.
+ *
+ * @return Number of symbols.
+ */
+size_t hubble_internal_sat_packet_symbols_count_get(const struct hubble_sat_packet *packet);
 
 #endif /* SRC_HUBBLE_PRIV_H */

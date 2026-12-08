@@ -368,6 +368,18 @@ int hubble_sat_packet_get(struct hubble_sat_packet *packet, const void *payload,
 	return 0;
 }
 
+size_t hubble_internal_sat_packet_symbols_count_get(const struct hubble_sat_packet *packet)
+{
+#ifdef CONFIG_HUBBLE_SAT_NETWORK_DTM_MODE
+	if (packet->length == HUBBLE_SAT_DTM_PACKET_ONE_FRAME_ONLY_LEN) {
+		return HUBBLE_PACKET_FRAME_PAYLOAD_MAX_SIZE;
+	}
+#endif /* CONFIG_HUBBLE_SAT_NETWORK_DTM_MODE */
+
+	return sizeof(_preamble) + HUBBLE_PHY_SYMBOLS_SIZE +
+	       HUBBLE_PHY_ECC_SYMBOLS_SIZE + packet->length;
+}
+
 int hubble_sat_packet_frames_get(const struct hubble_sat_packet *packet,
 				 struct hubble_sat_packet_frames *frames)
 {

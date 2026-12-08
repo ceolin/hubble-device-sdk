@@ -362,11 +362,12 @@ ZTEST(sat_test, test_packet_send_from_pass)
 	zassert_equal(1U, _transmission_count);
 
 	/*
-	 * Application-defined mode without interval: the interval counts as
-	 * one second, so a 5s pass -> 5 retries
+	 * Application-defined mode without interval: the transmissions are
+	 * back to back. A packet without payload has 37 symbols of 8.8ms, so
+	 * a 5s pass -> 5000 / 325.6 = 15 retries
 	 */
 	pass.duration = 5000U;
-	_transmission_count = 5U;
+	_transmission_count = 15U;
 	err = hubble_sat_packet_pass_send(&pkt,
 					  &(struct hubble_sat_transmission_mode){
 						  .interval_s = 0U,

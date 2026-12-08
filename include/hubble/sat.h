@@ -38,7 +38,12 @@ extern "C" {
  *       @c CONFIG_HUBBLE_SAT_NETWORK_DEVICE_TDR.
  */
 struct hubble_sat_transmission_mode {
-	/** Time between consecutive transmissions, in seconds. 0 is treated as 1. */
+	/**
+	 * Time between consecutive transmissions, in seconds. It also sets
+	 * the number of transmissions. With 0 the transmissions are back to
+	 * back, and the number of transmissions is computed from the
+	 * over-the-air time of the packet.
+	 */
 	uint8_t interval_s;
 	/**
 	 * Maximum number of transmissions of one send call, drift compensation
@@ -123,9 +128,8 @@ int hubble_sat_packet_send(const struct hubble_sat_packet *packet,
  * @c interval_s of @p mode (at least 1, at most the @c tx_count_max of
  * @p mode), so the packet is
  * transmitted as many times as possible while the satellite is overhead.
- * An @c interval_s of zero is treated as one second, so the packet is
- * transmitted once for every second of the pass. No drift compensation is
- * added.
+ * With an @c interval_s of zero the pass duration is divided by the
+ * over-the-air time of the packet instead. No drift compensation is added.
  *
  * @note This function is blocking: it does not return until the transmission
  *       window defined by the pass has completed.

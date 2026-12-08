@@ -61,7 +61,8 @@ compensation included, is capped at ``tx_count_max``, which goes up to 65535.
 The presets cap it at 255. A ``tx_count_max`` of 0 is rejected with
 ``-EINVAL``.
 
-An ``interval_s`` of 0 is treated as 1.
+With an ``interval_s`` of 0 the transmissions are back to back, and the SDK
+uses the over-the-air time of the packet where it would use the interval.
 
 Choosing a Mode
 ***************

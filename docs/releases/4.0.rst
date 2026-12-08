@@ -37,7 +37,7 @@ transmissions) and ``tx_count_max`` (maximum number of transmissions of one
 send call, up to 65535; 0 is rejected with ``-EINVAL``). Applications can
 define their own modes.
 :c:func:`hubble_sat_packet_send` transmits 160 / ``interval_s`` times, at least
-once. An ``interval_s`` of 0 is treated as 1.
+once. With an ``interval_s`` of 0 the transmissions are back to back.
 
 .. list-table::
    :header-rows: 1
