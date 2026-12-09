@@ -58,6 +58,43 @@ following steps to prepare the advertisement data:
 * Copies the authentication tag and encrypted data into the advertisement buffer.
 
 
+.. _crypto_attack_model:
+
+Attack model
+************
+
+This section assesses the cryptography of the Hubble Network against a
+ciphertext-only adversary. It is shared by the threat models, which define the
+system and give the results for each configuration.
+
+Adversary and goal
+==================
+
+Attacks on the cryptography are assessed against indistinguishability under a
+ciphertext-only attack (IND-COA). The adversary is the passive observer:
+
+* It collects any number of advertisements from any number of devices, for as
+  long as it wants.
+* It knows the protocol, the SDK source and the distribution of the plaintext:
+  the payload format, the value ranges and how the values change over time.
+* It has no encryption oracle and no decryption oracle, and it is given no
+  plaintext for the ciphertexts it collects.
+
+The scheme meets IND-COA if this adversary learns nothing about a payload
+beyond its length, which is to say it cannot tell the ciphertext of a payload
+from the ciphertext of any other payload of the same length. The same game is
+applied to identity: given two advertisements, the adversary should not be able
+to tell whether one device sent both.
+
+Ciphertext-only is the model that matches the protocol. The device transmits
+and never receives, so it gives no decryption or verification oracle, and the
+payload comes from the application, not from the attacker. Two cases fall
+outside it and are noted where they change a result: an attacker who knows or
+influences the payload (a sensor it can stimulate, a value it can read
+elsewhere), and an attacker who submits advertisements to the backend, which
+is a forgery attempt and is covered by the threat models.
+
+
 Additional references
 *********************
 
