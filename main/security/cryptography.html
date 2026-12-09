@@ -33,7 +33,7 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Hubble Network Security Vulnerability Handling" href="vulnerability-process.html" />
+    <link rel="next" title="Threat Model: Terrestrial Network, Unix Time" href="threat-model-terrestrial-unix-time.html" />
     <link rel="prev" title="Security" href="index.html" />
   <meta name="docs-base-path" content="/hubble-device-sdk/">
   <meta name="color-scheme" content="dark light">
@@ -276,6 +276,13 @@
 <li class="toctree-l3"><a class="reference internal" href="../best-practices/time-management.html#encryption-and-time-dependency">Encryption and Time Dependency</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="../best-practices/counter-persistence.html">Persisting Counters Across Reboots</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../best-practices/counter-persistence.html#what-happens-without-persistence">What Happens Without Persistence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../best-practices/counter-persistence.html#persisting-the-time-counter-device-uptime-mode">Persisting the Time Counter (Device Uptime Mode)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../best-practices/counter-persistence.html#persisting-the-sequence-counter">Persisting the Sequence Counter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../best-practices/counter-persistence.html#storage-considerations">Storage Considerations</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../best-practices/pass-prediction.html">Pass Prediction</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../best-practices/pass-prediction.html#prerequisites">Prerequisites</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../best-practices/pass-prediction.html#the-api-at-a-glance">The API at a Glance</a></li>
@@ -293,7 +300,33 @@
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Cryptographic Overview</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#key-concepts">Key concepts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#encryption-steps">Encryption steps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#attack-model">Attack model</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#additional-references">Additional references</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="threat-model-terrestrial-unix-time.html">Threat Model: Terrestrial Network, Unix Time</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="threat-model-terrestrial-unix-time.html#scope">Scope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="threat-model-terrestrial-unix-time.html#system-overview">System Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="threat-model-terrestrial-unix-time.html#assets">Assets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="threat-model-terrestrial-unix-time.html#assumptions">Assumptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="threat-model-terrestrial-unix-time.html#adversaries">Adversaries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="threat-model-terrestrial-unix-time.html#cryptographic-attack-model">Cryptographic Attack Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="threat-model-terrestrial-unix-time.html#threat-summary">Threat Summary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="threat-model-terrestrial-unix-time.html#threats">Threats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="threat-model-terrestrial-unix-time.html#integrator-checklist">Integrator Checklist</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="threat-model-terrestrial-uptime.html">Threat Model: Terrestrial Network, Device Uptime</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="threat-model-terrestrial-uptime.html#scope">Scope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="threat-model-terrestrial-uptime.html#system-overview">System Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="threat-model-terrestrial-uptime.html#assets">Assets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="threat-model-terrestrial-uptime.html#assumptions">Assumptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="threat-model-terrestrial-uptime.html#adversaries">Adversaries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="threat-model-terrestrial-uptime.html#cryptographic-attack-model">Cryptographic Attack Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="threat-model-terrestrial-uptime.html#threat-summary">Threat Summary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="threat-model-terrestrial-uptime.html#threats">Threats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="threat-model-terrestrial-uptime.html#comparison-with-unix-time">Comparison with Unix Time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="threat-model-terrestrial-uptime.html#integrator-checklist">Integrator Checklist</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="vulnerability-process.html">Hubble Network Security Vulnerability Handling</a><ul>
@@ -458,6 +491,37 @@ following steps to prepare the advertisement data:</p>
 <li><p>Copies the authentication tag and encrypted data into the advertisement buffer.</p></li>
 </ul>
 </section>
+<section id="attack-model">
+<span id="crypto-attack-model"></span><h2>Attack model<a class="headerlink" href="#attack-model" title="Link to this heading"></a></h2>
+<p>This section assesses the cryptography of the Hubble Network against a
+ciphertext-only adversary. It is shared by the threat models, which define the
+system and give the results for each configuration.</p>
+<section id="adversary-and-goal">
+<h3>Adversary and goal<a class="headerlink" href="#adversary-and-goal" title="Link to this heading"></a></h3>
+<p>Attacks on the cryptography are assessed against indistinguishability under a
+ciphertext-only attack (IND-COA). The adversary is the passive observer:</p>
+<ul class="simple">
+<li><p>It collects any number of advertisements from any number of devices, for as
+long as it wants.</p></li>
+<li><p>It knows the protocol, the SDK source and the distribution of the plaintext:
+the payload format, the value ranges and how the values change over time.</p></li>
+<li><p>It has no encryption oracle and no decryption oracle, and it is given no
+plaintext for the ciphertexts it collects.</p></li>
+</ul>
+<p>The scheme meets IND-COA if this adversary learns nothing about a payload
+beyond its length, which is to say it cannot tell the ciphertext of a payload
+from the ciphertext of any other payload of the same length. The same game is
+applied to identity: given two advertisements, the adversary should not be able
+to tell whether one device sent both.</p>
+<p>Ciphertext-only is the model that matches the protocol. The device transmits
+and never receives, so it gives no decryption or verification oracle, and the
+payload comes from the application, not from the attacker. Two cases fall
+outside it and are noted where they change a result: an attacker who knows or
+influences the payload (a sensor it can stimulate, a value it can read
+elsewhere), and an attacker who submits advertisements to the backend, which
+is a forgery attempt and is covered by the threat models.</p>
+</section>
+</section>
 <section id="additional-references">
 <h2>Additional references<a class="headerlink" href="#additional-references" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -473,7 +537,7 @@ following steps to prepare the advertisement data:</p>
 
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="index.html" class="btn btn-neutral float-left" title="Security" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="vulnerability-process.html" class="btn btn-neutral float-right" title="Hubble Network Security Vulnerability Handling" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="threat-model-terrestrial-unix-time.html" class="btn btn-neutral float-right" title="Threat Model: Terrestrial Network, Unix Time" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
